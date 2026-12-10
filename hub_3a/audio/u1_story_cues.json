@@ -1,0 +1,189 @@
+{
+  "title": "The Pine Creek Signal",
+  "audio_100x": "./hub_3a/audio/u1_story_100x.mp3",
+  "audio_085x": "./hub_3a/audio/u1_story_085x.mp3",
+  "duration_100x": 122.038,
+  "duration_085x": 143.546,
+  "cues": [
+    {
+      "index": 0,
+      "text": "On Saturday morning, the valley train stopped at Pine Creek Station.",
+      "sent_mp3": "./hub_3a/audio/u1_s00.mp3",
+      "start_100x": 0.0,
+      "end_100x": 5.04,
+      "start_085x": 0.0,
+      "end_085x": 5.929
+    },
+    {
+      "index": 1,
+      "text": "Jisoo and Minho stepped onto the platform with Ranger Park and her golden search dog, Bori.",
+      "sent_mp3": "./hub_3a/audio/u1_s01.mp3",
+      "start_100x": 5.29,
+      "end_100x": 11.554,
+      "start_085x": 6.224,
+      "end_085x": 13.593
+    },
+    {
+      "index": 2,
+      "text": "Today the Junior Trail Watch team would explore the north loop and learn how rangers keep hikers safe.",
+      "sent_mp3": "./hub_3a/audio/u1_s02.mp3",
+      "start_100x": 11.804,
+      "end_100x": 18.404,
+      "start_085x": 13.887,
+      "end_085x": 21.652
+    },
+    {
+      "index": 3,
+      "text": "Before stepping onto the wooden footbridge, Ranger Park held up her clipboard.",
+      "sent_mp3": "./hub_3a/audio/u1_s03.mp3",
+      "start_100x": 18.654,
+      "end_100x": 23.91,
+      "start_085x": 21.946,
+      "end_085x": 28.129
+    },
+    {
+      "index": 4,
+      "text": "Always check your compass, water bottle, and first-aid kit before you start, she reminded them.",
+      "sent_mp3": "./hub_3a/audio/u1_s04.mp3",
+      "start_100x": 24.16,
+      "end_100x": 30.592,
+      "start_085x": 28.424,
+      "end_085x": 35.991
+    },
+    {
+      "index": 5,
+      "text": "Right beside the trailhead, she pointed to a bright yellow sign placed there to warn hikers about loose shale along the upper ridge.",
+      "sent_mp3": "./hub_3a/audio/u1_s05.mp3",
+      "start_100x": 30.842,
+      "end_100x": 39.05,
+      "start_085x": 36.285,
+      "end_085x": 45.941
+    },
+    {
+      "index": 6,
+      "text": "Soon the path dipped toward a clear, shallow stream where smooth gray pebbles shone beneath the ripples.",
+      "sent_mp3": "./hub_3a/audio/u1_s06.mp3",
+      "start_100x": 39.3,
+      "end_100x": 45.876,
+      "start_085x": 46.235,
+      "end_085x": 53.972
+    },
+    {
+      "index": 7,
+      "text": "Near a sunny clover patch, Minho suddenly paused.",
+      "sent_mp3": "./hub_3a/audio/u1_s07.mp3",
+      "start_100x": 46.126,
+      "end_100x": 50.254,
+      "start_085x": 54.266,
+      "end_085x": 59.122
+    },
+    {
+      "index": 8,
+      "text": "Look at the damp clay beside that pine trunk, he called out.",
+      "sent_mp3": "./hub_3a/audio/u1_s08.mp3",
+      "start_100x": 50.504,
+      "end_100x": 54.8,
+      "start_085x": 59.416,
+      "end_085x": 64.471
+    },
+    {
+      "index": 9,
+      "text": "That boot print is fresh evidence that someone left the marked trail.",
+      "sent_mp3": "./hub_3a/audio/u1_s09.mp3",
+      "start_100x": 55.05,
+      "end_100x": 59.658,
+      "start_085x": 64.765,
+      "end_085x": 70.186
+    },
+    {
+      "index": 10,
+      "text": "Ranger Park knelt to study the scraped tree bark and broken fern stems.",
+      "sent_mp3": "./hub_3a/audio/u1_s10.mp3",
+      "start_100x": 59.908,
+      "end_100x": 65.116,
+      "start_085x": 70.48,
+      "end_085x": 76.607
+    },
+    {
+      "index": 11,
+      "text": "Good eyes, she said.",
+      "sent_mp3": "./hub_3a/audio/u1_s11.mp3",
+      "start_100x": 65.366,
+      "end_100x": 67.742,
+      "start_085x": 76.901,
+      "end_085x": 79.696
+    },
+    {
+      "index": 12,
+      "text": "We train Bori to follow clues just like these.",
+      "sent_mp3": "./hub_3a/audio/u1_s12.mp3",
+      "start_100x": 67.992,
+      "end_100x": 71.64,
+      "start_085x": 79.991,
+      "end_085x": 84.282
+    },
+    {
+      "index": 13,
+      "text": "She tapped Bori's vest, and the alert dog trotted up the side slope, sniffing carefully around every mossy boulder.",
+      "sent_mp3": "./hub_3a/audio/u1_s13.mp3",
+      "start_100x": 71.89,
+      "end_100x": 79.57,
+      "start_085x": 84.576,
+      "end_085x": 93.612
+    },
+    {
+      "index": 14,
+      "text": "Twenty minutes later, Bori stopped beside a steep rock ledge and gave two sharp barks.",
+      "sent_mp3": "./hub_3a/audio/u1_s14.mp3",
+      "start_100x": 79.82,
+      "end_100x": 85.916,
+      "start_085x": 93.906,
+      "end_085x": 101.078
+    },
+    {
+      "index": 15,
+      "text": "Up on the ledge sat an older hiker rubbing a twisted ankle, with a torn sleeve that he had tried to patch with a handkerchief.",
+      "sent_mp3": "./hub_3a/audio/u1_s15.mp3",
+      "start_100x": 86.166,
+      "end_100x": 93.894,
+      "start_085x": 101.372,
+      "end_085x": 110.464
+    },
+    {
+      "index": 16,
+      "text": "I heard your dog bark and blew my whistle to signal where I was, the hiker called down gratefully.",
+      "sent_mp3": "./hub_3a/audio/u1_s16.mp3",
+      "start_100x": 94.144,
+      "end_100x": 100.384,
+      "start_085x": 110.758,
+      "end_085x": 118.099
+    },
+    {
+      "index": 17,
+      "text": "Ranger Park radioed the station so the rescue team could bring a folding stretcher up the safe switchback.",
+      "sent_mp3": "./hub_3a/audio/u1_s17.mp3",
+      "start_100x": 100.634,
+      "end_100x": 107.33,
+      "start_085x": 118.393,
+      "end_085x": 126.271
+    },
+    {
+      "index": 18,
+      "text": "While they waited, Jisoo helped check the hiker's water supply and shared trail crackers.",
+      "sent_mp3": "./hub_3a/audio/u1_s18.mp3",
+      "start_100x": 107.58,
+      "end_100x": 113.484,
+      "start_085x": 126.565,
+      "end_085x": 133.511
+    },
+    {
+      "index": 19,
+      "text": "Watching the smooth rescue taught both students that sharp eyes, calm habits, and clear signals protect everyone on the mountain.",
+      "sent_mp3": "./hub_3a/audio/u1_s19.mp3",
+      "start_100x": 113.734,
+      "end_100x": 122.038,
+      "start_085x": 133.805,
+      "end_085x": 143.574
+    }
+  ]
+}

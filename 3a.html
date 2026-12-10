@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>APPLE Word Explorers 3A — Audio, Video &amp; Practice Hub</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 980px; margin: 0 auto; padding: 16px; background: #FAF9F5; color: #1E293B; }
+    .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 13px; }
+    .topbar a { color: #1D636B; text-decoration: none; font-weight: 700; }
+    .hdr { background: linear-gradient(135deg, #124247 0%, #1D636B 100%); color: #FFF; padding: 20px 24px; border-radius: 16px; border-bottom: 5px solid #964A35; margin-bottom: 14px; box-shadow: 0 4px 16px rgba(15,23,42,0.12); }
+    .mode-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .mode-btn { flex: 1; min-width: 170px; padding: 11px 14px; border-radius: 10px; border: 2px solid #CBD5E1; background: #FFF; color: #0F172A; font-weight: 700; font-size: 13.5px; cursor: pointer; text-align: center; text-decoration: none; }
+    .mode-btn.active { border-color: #1D636B; background: #EAF4F5; color: #124247; }
+    .mode-btn.sb-link { background: #0F172A; color: #FDE68A; border-color: #0F172A; }
+    .nav-pills { position: sticky; top: 8px; z-index: 20; display: flex; flex-wrap: wrap; gap: 6px; background: rgba(255,255,255,0.96); backdrop-filter: blur(6px); padding: 8px 12px; border-radius: 10px; border: 1px solid #CBD5E1; margin-bottom: 16px; align-items: center; }
+    .nav-pills a { text-decoration: none; background: #EAF4F5; color: #124247; font-weight: 700; font-size: 12.5px; padding: 6px 11px; border-radius: 99px; border: 1px solid #99F6E4; }
+    .unit-box { background: #FFF; border: 1px solid #CBD5E1; border-radius: 14px; padding: 18px 20px; margin-bottom: 18px; scroll-margin-top: 64px; }
+    .u-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 2px solid #F1F5F9; margin-bottom: 14px; }
+    .media-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 14px; margin-bottom: 16px; }
+    .media-card { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 12px 14px; }
+    .media-card video { width: 100%; border-radius: 8px; background: #0F172A; display: block; }
+    .p-card { background: #F8FAFC; border: 1px solid #E2E8F0; border-left: 5px solid #1D636B; border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; font-size: 15px; line-height: 1.72; color: #1E293B; }
+    .sent-span { padding: 2px 4px; border-radius: 4px; cursor: pointer; transition: background 0.15s; }
+    .sent-span:hover { background: #E0F2FE; }
+    .sent-span.playing { background: #FEF08A; color: #0F172A; font-weight: 700; box-shadow: 0 0 0 2px rgba(245,158,11,0.35); }
+    .helper-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; margin-top: 10px; }
+    .helper-item { background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 8px; padding: 8px 10px; font-size: 12.8px; }
+    .word-card { display: grid; grid-template-columns: 165px 1fr auto; gap: 14px; align-items: start; padding: 14px; border: 1px solid #E2E8F0; border-radius: 12px; margin-bottom: 12px; background: #FFFFFF; }
+    .word-photo-wrap { width: 165px; height: 122px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .word-photo-wrap img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+    .kr-pill { display: inline-block; background: #FEF3C7; color: #92400E; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 99px; margin-left: 6px; }
+    .sense-box { margin-top: 6px; font-size: 13.5px; color: #334155; }
+    .ex-box { margin-top: 5px; background: #F8FAFC; border-left: 3px solid #1D636B; padding: 5px 9px; border-radius: 4px; font-size: 13px; color: #475569; }
+    .meta-row { margin-top: 6px; font-size: 12.3px; color: #475569; }
+    button { background: #1D636B; color: #FFF; border: none; padding: 7px 12px; border-radius: 7px; cursor: pointer; font-weight: 600; font-size: 12.5px; }
+    button.slow { background: #475569; }
+    button.stop { background: #DC2626; margin-left: auto; }
+    .shades-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+    .shade-step { background: #EAF4F5; border: 1px solid #99F6E4; border-radius: 8px; padding: 8px 10px; text-align: center; font-size: 12.5px; }
+    .roster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+    .roster-card { background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 10px; padding: 12px; font-size: 13px; }
+    .g-card { background: #FFF; border: 1px solid #CBD5E1; border-radius: 12px; padding: 18px; }
+    .tile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 10px; margin-top: 12px; }
+    .tile { padding: 13px; border: 2px solid #CBD5E1; border-radius: 10px; background: #F8FAFC; cursor: pointer; font-weight: 700; font-size: 13.5px; text-align: center; min-height: 68px; display: flex; align-items: center; justify-content: center; color: #0F172A; }
+    .tile.sel { border-color: #2563EB; background: #EFF6FF; }
+    .tile.done { border-color: #10B981; background: #ECFDF5; color: #065F46; opacity: 0.65; pointer-events: none; }
+    .hfc-scene { perspective: 1000px; cursor: pointer; }
+    .hfc-inner { position: relative; min-height: 230px; transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(0.22,1,0.36,1); }
+    .hfc-inner.flipped { transform: rotateY(180deg); }
+    .hfc-face { position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; border: 2.5px solid #1D636B; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: #F8FAFC; }
+    .hfc-face.back { transform: rotateY(180deg); background: #F0FDFA; border-color: #0D9488; }
+    @media (max-width: 720px) {
+      .media-grid { grid-template-columns: 1fr; }
+      .word-card { grid-template-columns: 1fr; }
+      .word-photo-wrap { width: 100%; height: 170px; }
+      .shades-strip { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <a href="./">← APPLE Word Explorers Hub</a>
+    <span>Book 3A · Unit 1 Audio, Video &amp; 4-Game Studio</span>
+  </div>
+  <div class="hdr">
+    <div style="font-size:11.5px;letter-spacing:1.2px;color:#FDE68A;font-weight:700;">APPLE WORD EXPLORERS · BOOK 3A · 6-UNIT EDITION</div>
+    <h1 style="margin:4px 0 6px 0;font-size:25px;">Signal &amp; Context</h1>
+    <div style="font-size:13.5px;opacity:0.95;">Watch the Unit 1 Opener Video, listen to the <strong>2-Host Study Podcast</strong>, follow the <strong>0.85x / 1.0x Story Karaoke</strong>, and practice in the <strong>4-Game Studio</strong>.</div>
+  </div>
+  <div class="mode-bar">
+    <button class="mode-btn active" id="tabAudio" onclick="switchTab('audio')">🎧 Audio, Video &amp; Story</button>
+    <button class="mode-btn" id="tabGames" onclick="switchTab('games')">🎮 4-Game Practice Studio</button>
+    <a class="mode-btn sb-link" href="./hub_3a/smartboard.html">🖥 Teacher Smartboard eBook</a>
+  </div>
+
+  <div id="audioPane">
+    <div class="nav-pills">
+      <a href="#u1">Unit 1 · Pine Creek Trail Watch</a>
+      <a href="#story-card">Story Karaoke</a>
+      <a href="#words-list">10 Word Cards</a>
+      <a href="#roadmap">6-Unit Roadmap</a>
+      <button class="stop" onclick="stopAllAudio()">⏹ Stop Audio</button>
+    </div>
+
+    <div class="unit-box" id="u1">
+      <div class="u-head">
+        <div>
+          <div style="font-size:12px;font-weight:700;color:#964A35;">UNIT 1 · TRAIL &amp; FIELD SAFETY · CW 3A U1–U8</div>
+          <h2 style="margin:2px 0 0 0;font-size:21px;color:#124247;">Pine Creek Trail Watch</h2>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="slow" onclick="playKaraokeTrack(0.85)">🐢 Story 0.85x</button>
+          <button onclick="playKaraokeTrack(1.0)">📖 Story 1.0x</button>
+        </div>
+      </div>
+
+      <div class="media-grid">
+        <div class="media-card">
+          <div style="font-size:12.5px;font-weight:700;color:#124247;margin-bottom:6px;">🎬 Unit 1 Opener Video</div>
+          <video controls playsinline preload="metadata" poster="./hub_3a/photos/3a_v12_u1_hero.jpg">
+            <source src="./hub_3a/video/u1_opener.mp4" type="video/mp4"/>
+          </video>
+        </div>
+        <div class="media-card" style="display:flex;flex-direction:column;justify-content:space-between;background:#F0FDFA;border-color:#99F6E4;">
+          <div>
+            <div style="font-size:11.5px;font-weight:700;color:#0F766E;letter-spacing:0.6px;">2-HOST STUDY PODCAST</div>
+            <h3 style="margin:4px 0 6px 0;font-size:17px;color:#0F172A;">🎙️ Pine Creek Trail Watch Deep-Dive</h3>
+            <p style="margin:0 0 10px 0;font-size:13.2px;color:#334155;line-height:1.5;">Aria and Guy introduce all 10 Unit 1 words, our 6 double-duty noun/verb words, and the Shades of Care ladder.</p>
+          </div>
+          <div>
+            <audio id="podAudio" controls preload="metadata" style="width:100%;margin-bottom:8px;" src="./hub_3a/audio/u1_podcast.mp3"></audio>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="slow" onclick="playPodcastRate(0.85)">🐢 0.85x</button>
+              <button style="background:#0F766E;" onclick="playPodcastRate(1.0)">🎧 1.0x</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="shades-strip" id="shadesStrip"></div>
+
+      <div class="p-card" id="story-card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+          <div>
+            <strong style="font-size:16.5px;color:#124247;">📖 The Pine Creek Signal</strong>
+            <span style="font-size:12px;color:#64748B;margin-left:6px;">(Tap any sentence or press 0.85x / 1.0x for live karaoke!)</span>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="slow" onclick="playKaraokeTrack(0.85)">🐢 0.85x Karaoke</button>
+            <button onclick="playKaraokeTrack(1.0)">▶ 1.0x Karaoke</button>
+          </div>
+        </div>
+        <div id="storyKaraokeBody"></div>
+        <div style="margin-top:12px;font-size:12.5px;font-weight:700;color:#92400E;">Reading Helper Phrases</div>
+        <div class="helper-grid" id="helpersGrid"></div>
+      </div>
+
+      <h3 id="words-list" style="margin:6px 0 12px 0;font-size:17.5px;color:#124247;">Unit 1 Core Words (10 Polysemous &amp; Trail Safety Words)</h3>
+      <div id="wordsContainer"></div>
+    </div>
+
+    <div class="unit-box" id="roadmap">
+      <h3 style="margin:0 0 10px 0;font-size:17px;color:#124247;">Book 3A · 6-Unit Semester Map (CW 3A U1–U48)</h3>
+      <div class="roster-grid" id="rosterGrid"></div>
+    </div>
+  </div>
+
+  <div id="gamesPane" style="display:none;">
+    <div class="g-card">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center;">
+        <button id="hg0" onclick="setHubG(0)">1. Flashcard Flip</button>
+        <button id="hg1" class="slow" onclick="setHubG(1)">2. Meaning Match</button>
+        <button id="hg2" class="slow" onclick="setHubG(2)">3. Context &amp; Polysemy Quiz</button>
+        <button id="hg3" class="slow" onclick="setHubG(3)">4. Spelling &amp; Shades</button>
+      </div>
+      <div id="hubGameStage"></div>
+    </div>
+  </div>
+
+  <audio id="hubAudio" preload="none"></audio>
+  <script>
+    const HUB = {"bookCode": "3A", "bookTitle": "Signal & Context", "unit": {"num": 1, "anchor": "u1", "title": "Pine Creek Trail Watch", "theme": "Trail & Field Safety", "genre": "Realistic Adventure", "cwRange": "U1-U8", "bigQuestion": "How do careful hikers notice clues, warn others, and work together on a forest trail?", "passageTitle": "The Pine Creek Signal", "heroPhoto": "./hub_3a/photos/3a_v12_u1_hero.jpg", "storyPhoto": "./hub_3a/photos/3a_v12_u1_story.jpg", "videoMp4": "./hub_3a/video/u1_opener.mp4", "podcastMp3": "./hub_3a/audio/u1_podcast.mp3", "story100Mp3": "./hub_3a/audio/u1_story_100x.mp3", "story085Mp3": "./hub_3a/audio/u1_story_085x.mp3", "cues": [{"index": 0, "text": "On Saturday morning, the valley train stopped at Pine Creek Station.", "sent_mp3": "./hub_3a/audio/u1_s00.mp3", "start_100x": 0.0, "end_100x": 5.04, "start_085x": 0.0, "end_085x": 5.929}, {"index": 1, "text": "Jisoo and Minho stepped onto the platform with Ranger Park and her golden search dog, Bori.", "sent_mp3": "./hub_3a/audio/u1_s01.mp3", "start_100x": 5.29, "end_100x": 11.554, "start_085x": 6.224, "end_085x": 13.593}, {"index": 2, "text": "Today the Junior Trail Watch team would explore the north loop and learn how rangers keep hikers safe.", "sent_mp3": "./hub_3a/audio/u1_s02.mp3", "start_100x": 11.804, "end_100x": 18.404, "start_085x": 13.887, "end_085x": 21.652}, {"index": 3, "text": "Before stepping onto the wooden footbridge, Ranger Park held up her clipboard.", "sent_mp3": "./hub_3a/audio/u1_s03.mp3", "start_100x": 18.654, "end_100x": 23.91, "start_085x": 21.946, "end_085x": 28.129}, {"index": 4, "text": "Always check your compass, water bottle, and first-aid kit before you start, she reminded them.", "sent_mp3": "./hub_3a/audio/u1_s04.mp3", "start_100x": 24.16, "end_100x": 30.592, "start_085x": 28.424, "end_085x": 35.991}, {"index": 5, "text": "Right beside the trailhead, she pointed to a bright yellow sign placed there to warn hikers about loose shale along the upper ridge.", "sent_mp3": "./hub_3a/audio/u1_s05.mp3", "start_100x": 30.842, "end_100x": 39.05, "start_085x": 36.285, "end_085x": 45.941}, {"index": 6, "text": "Soon the path dipped toward a clear, shallow stream where smooth gray pebbles shone beneath the ripples.", "sent_mp3": "./hub_3a/audio/u1_s06.mp3", "start_100x": 39.3, "end_100x": 45.876, "start_085x": 46.235, "end_085x": 53.972}, {"index": 7, "text": "Near a sunny clover patch, Minho suddenly paused.", "sent_mp3": "./hub_3a/audio/u1_s07.mp3", "start_100x": 46.126, "end_100x": 50.254, "start_085x": 54.266, "end_085x": 59.122}, {"index": 8, "text": "Look at the damp clay beside that pine trunk, he called out.", "sent_mp3": "./hub_3a/audio/u1_s08.mp3", "start_100x": 50.504, "end_100x": 54.8, "start_085x": 59.416, "end_085x": 64.471}, {"index": 9, "text": "That boot print is fresh evidence that someone left the marked trail.", "sent_mp3": "./hub_3a/audio/u1_s09.mp3", "start_100x": 55.05, "end_100x": 59.658, "start_085x": 64.765, "end_085x": 70.186}, {"index": 10, "text": "Ranger Park knelt to study the scraped tree bark and broken fern stems.", "sent_mp3": "./hub_3a/audio/u1_s10.mp3", "start_100x": 59.908, "end_100x": 65.116, "start_085x": 70.48, "end_085x": 76.607}, {"index": 11, "text": "Good eyes, she said.", "sent_mp3": "./hub_3a/audio/u1_s11.mp3", "start_100x": 65.366, "end_100x": 67.742, "start_085x": 76.901, "end_085x": 79.696}, {"index": 12, "text": "We train Bori to follow clues just like these.", "sent_mp3": "./hub_3a/audio/u1_s12.mp3", "start_100x": 67.992, "end_100x": 71.64, "start_085x": 79.991, "end_085x": 84.282}, {"index": 13, "text": "She tapped Bori's vest, and the alert dog trotted up the side slope, sniffing carefully around every mossy boulder.", "sent_mp3": "./hub_3a/audio/u1_s13.mp3", "start_100x": 71.89, "end_100x": 79.57, "start_085x": 84.576, "end_085x": 93.612}, {"index": 14, "text": "Twenty minutes later, Bori stopped beside a steep rock ledge and gave two sharp barks.", "sent_mp3": "./hub_3a/audio/u1_s14.mp3", "start_100x": 79.82, "end_100x": 85.916, "start_085x": 93.906, "end_085x": 101.078}, {"index": 15, "text": "Up on the ledge sat an older hiker rubbing a twisted ankle, with a torn sleeve that he had tried to patch with a handkerchief.", "sent_mp3": "./hub_3a/audio/u1_s15.mp3", "start_100x": 86.166, "end_100x": 93.894, "start_085x": 101.372, "end_085x": 110.464}, {"index": 16, "text": "I heard your dog bark and blew my whistle to signal where I was, the hiker called down gratefully.", "sent_mp3": "./hub_3a/audio/u1_s16.mp3", "start_100x": 94.144, "end_100x": 100.384, "start_085x": 110.758, "end_085x": 118.099}, {"index": 17, "text": "Ranger Park radioed the station so the rescue team could bring a folding stretcher up the safe switchback.", "sent_mp3": "./hub_3a/audio/u1_s17.mp3", "start_100x": 100.634, "end_100x": 107.33, "start_085x": 118.393, "end_085x": 126.271}, {"index": 18, "text": "While they waited, Jisoo helped check the hiker's water supply and shared trail crackers.", "sent_mp3": "./hub_3a/audio/u1_s18.mp3", "start_100x": 107.58, "end_100x": 113.484, "start_085x": 126.565, "end_085x": 133.511}, {"index": 19, "text": "Watching the smooth rescue taught both students that sharp eyes, calm habits, and clear signals protect everyone on the mountain.", "sent_mp3": "./hub_3a/audio/u1_s19.mp3", "start_100x": 113.734, "end_100x": 122.038, "start_085x": 133.805, "end_085x": 143.574}], "words": [{"idx": 1, "w": "explore", "pron": "ik·SPLOR", "pos": "verb", "def": "to travel through a place carefully to learn about it or discover what is there", "ex": "The hikers explore the mossy pine trail with a folding map.", "kr": "탐험하다, 답사하다", "pos2": "", "def2": "", "ex2": "", "kr2": "", "synonyms": ["search", "investigate"], "antonyms": ["ignore", "avoid"], "collocation": "explore the canyon", "family": "explore / explorer / exploration", "photo": "./hub_3a/photos/3a_v12_explore.jpg", "mp3": "./hub_3a/audio/u1_w01.mp3"}, {"idx": 2, "w": "evidence", "pron": "EV·ih·dens", "pos": "noun", "def": "clues, tracks, or facts that help prove what happened or what is true", "ex": "Fresh boot prints in the soft mud gave clear evidence of where the hiker turned.", "kr": "증거, 단서", "pos2": "", "def2": "", "ex2": "", "kr2": "", "synonyms": ["proof", "clues"], "antonyms": ["guess", "rumor"], "collocation": "clear trail evidence", "family": "evidence / evident / evidently", "photo": "./hub_3a/photos/3a_v12_evidence.jpg", "mp3": "./hub_3a/audio/u1_w02.mp3"}, {"idx": 3, "w": "shallow", "pron": "SHAL·oh", "pos": "adj.", "def": "not deep; measuring only a short distance from top to bottom", "ex": "The clear stream is shallow enough to see smooth pebbles on the bottom.", "kr": "얕은", "pos2": "", "def2": "", "ex2": "", "kr2": "", "synonyms": ["low", "surface"], "antonyms": ["deep"], "collocation": "shallow gravel stream", "family": "shallow / shallower / shallowly", "photo": "./hub_3a/photos/3a_v12_shallow.jpg", "mp3": "./hub_3a/audio/u1_w03.mp3"}, {"idx": 4, "w": "warn", "pron": "WORN", "pos": "verb", "def": "to tell someone ahead of time about a possible danger or problem", "ex": "Bright yellow signs warn hikers about loose rocks on the steep slope.", "kr": "경고하다, 주의를 주다", "pos2": "", "def2": "", "ex2": "", "kr2": "", "synonyms": ["alert", "caution"], "antonyms": ["ignore"], "collocation": "warn hikers of danger", "family": "warn / warning / warned", "photo": "./hub_3a/photos/3a_v12_warn.jpg", "mp3": "./hub_3a/audio/u1_w04.mp3"}, {"idx": 5, "w": "signal", "pron": "SIG·nul", "pos": "noun", "def": "a sound, light, flag, or motion that sends a clear message", "ex": "Three short whistle blasts are an outdoor signal for help.", "kr": "신호", "pos2": "verb", "def2": "to send a message using a sound, light, or hand motion", "ex2": "The guide raised a bright flag to signal the group to pause.", "kr2": "신호를 보내다", "synonyms": ["sign", "alert"], "antonyms": [], "collocation": "signal for help", "family": "signal / signals / signaling", "photo": "./hub_3a/photos/3a_v12_signal.jpg", "mp3": "./hub_3a/audio/u1_w05.mp3"}, {"idx": 6, "w": "check", "pron": "CHEK", "pos": "verb", "def": "to look over or test something carefully to make sure it is right or safe", "ex": "Always check your backpack zipper and map before leaving camp.", "kr": "확인하다, 점검하다", "pos2": "noun", "def2": "a careful look, or a mark showing an item on a list is done", "ex2": "Make a neat check beside each item on your packing checklist.", "kr2": "점검, 확인 표시", "synonyms": ["inspect", "examine"], "antonyms": ["overlook", "skip"], "collocation": "check the gear list", "family": "check / checklist / checked", "photo": "./hub_3a/photos/3a_v12_check.jpg", "mp3": "./hub_3a/audio/u1_w06.mp3"}, {"idx": 7, "w": "patch", "pron": "PACH", "pos": "noun", "def": "a small area of ground or plants, or a piece of cloth sewn over a hole", "ex": "A bright patch of white wildflowers grew beside the sunny trail.", "kr": "작은 땅, 조각; 헝겊 조각", "pos2": "verb", "def2": "to mend or cover a hole, rip, or worn spot", "ex2": "Minho used strong tape to patch a small tear in his tent.", "kr2": "기우다, 덧대어 고치다", "synonyms": ["spot", "mend"], "antonyms": ["tear", "rip"], "collocation": "a sunlit flower patch", "family": "patch / patches / patched", "photo": "./hub_3a/photos/3a_v12_patch.jpg", "mp3": "./hub_3a/audio/u1_w07.mp3"}, {"idx": 8, "w": "bark", "pron": "BAHRK", "pos": "verb", "def": "to make a short, loud calling sound like a dog", "ex": "Our trail dog began to bark loudly when he heard footsteps behind the ridge.", "kr": "짖다", "pos2": "noun", "def2": "the rough, protective outer covering of a tree trunk", "ex2": "Thick brown bark protects the tall pine tree from winter wind.", "kr2": "나무껍질", "synonyms": ["yelp", "outer layer"], "antonyms": ["whisper"], "collocation": "rough pine bark", "family": "bark / barks / barking", "photo": "./hub_3a/photos/3a_v12_bark.jpg", "mp3": "./hub_3a/audio/u1_w08.mp3"}, {"idx": 9, "w": "rescue", "pron": "RES·kyoo", "pos": "verb", "def": "to save a person or animal from danger or trouble", "ex": "Trained rangers climbed the ridge to rescue the stranded hiker.", "kr": "구하다, 구조하다", "pos2": "noun", "def2": "the act of saving someone from harm", "ex2": "The mountain rescue took less than an hour thanks to clear radio signals.", "kr2": "구조, 구출", "synonyms": ["save", "aid"], "antonyms": ["abandon", "harm"], "collocation": "mountain rescue team", "family": "rescue / rescuer / rescued", "photo": "./hub_3a/photos/3a_v12_rescue.jpg", "mp3": "./hub_3a/audio/u1_w09.mp3"}, {"idx": 10, "w": "train", "pron": "TRAYN", "pos": "verb", "def": "to teach or practice skills over time so a person or animal is ready", "ex": "Rangers train search dogs to follow footprints and whistle signals.", "kr": "훈련하다, 가르치다", "pos2": "noun", "def2": "a line of connected railroad cars moving along steel tracks", "ex2": "Our morning train rolled past green pine hills toward the trailhead.", "kr2": "기차, 열차", "synonyms": ["coach", "practice"], "antonyms": ["neglect"], "collocation": "train a rescue dog", "family": "train / trainer / training", "photo": "./hub_3a/photos/3a_v12_train.jpg", "mp3": "./hub_3a/audio/u1_w10.mp3"}], "shades": [{"word": "explore", "gloss": "look around a new place"}, {"word": "check", "gloss": "inspect closely for safety"}, {"word": "warn", "gloss": "tell others about danger"}, {"word": "rescue", "gloss": "save someone from harm"}], "helpers": [{"phrase": "wooden footbridge", "gloss": "a small bridge built for people walking across a creek"}, {"phrase": "loose shale", "gloss": "flat, crumbly rocks on a hillside that can slip underfoot"}, {"phrase": "first-aid kit", "gloss": "a small box or pouch holding bandages and tape for minor cuts"}, {"phrase": "trailhead", "gloss": "the marked starting gate where a forest path begins"}, {"phrase": "safe switchback", "gloss": "a gentle zigzag path built to climb a steep slope safely"}]}, "quiz": [{"cat": "Meaning", "stem": "When trail guides signal the group with a whistle, they _____.", "choices": ["A) send a clear sound message", "B) hide behind a tall pine tree", "C) throw their backpacks into the river", "D) forget to bring water"], "answer": "A) send a clear sound message", "why": "Signal means to send a message with a sound, light, or motion."}, {"cat": "Meaning", "stem": "Before crossing a log bridge, careful hikers check the wood to _____.", "choices": ["A) paint the bridge bright purple", "B) test that it is safe and sturdy", "C) run across with their eyes shut", "D) toss pebbles into the mud"], "answer": "B) test that it is safe and sturdy", "why": "Check means to inspect or test carefully to make sure something is safe."}, {"cat": "Meaning", "stem": "If you train a search dog every morning, you _____.", "choices": ["A) leave the dog alone indoors", "B) ride a passenger train to town", "C) teach and practice skills over time", "D) cover the dog with rough tree bark"], "answer": "C) teach and practice skills over time", "why": "Train as a verb means teaching and practicing skills regularly."}, {"cat": "Meaning", "stem": "Thick rough bark helps a pine tree by _____.", "choices": ["A) protecting the trunk from wind and cold", "B) barking loudly at passing hikers", "C) digging holes under a shallow stream", "D) patching torn hiking socks"], "answer": "A) protecting the trunk from wind and cold", "why": "Tree bark is the rough outer layer that protects the trunk."}, {"cat": "Unit Check", "stem": "Muddy boot prints along the creek bank were clear _____ that someone walked by.", "choices": ["A) evidence", "B) bark", "C) patch", "D) train"], "answer": "A) evidence", "why": ""}, {"cat": "Unit Check", "stem": "The stream was _____ enough for the students to see every smooth stone on the bottom.", "choices": ["A) rough", "B) shallow", "C) steep", "D) heavy"], "answer": "B) shallow", "why": ""}, {"cat": "Unit Check", "stem": "Yellow trail markers _____ hikers about falling rocks ahead.", "choices": ["A) patch", "B) warn", "C) bark", "D) fold"], "answer": "B) warn", "why": ""}, {"cat": "Unit Check", "stem": "Always _____ your compass and water bottle before you explore a long trail.", "choices": ["A) check", "B) rescue", "C) rip", "D) forget"], "answer": "A) check", "why": ""}, {"cat": "Unit Check", "stem": "A bright flag or three whistle blasts can serve as an outdoor _____.", "choices": ["A) bark", "B) evidence", "C) signal", "D) pebble"], "answer": "C) signal", "why": ""}, {"cat": "Unit Check", "stem": "Rangers _____ search dogs to follow clues and help _____ lost hikers safely.", "choices": ["A) train / rescue", "B) patch / warn", "C) explore / skip", "D) check / rip"], "answer": "A) train / rescue", "why": ""}, {"cat": "Apply", "stem": "Which items could be useful evidence for a nature detective? (Choose 1–3 boxes)", "choices": ["A) clear footprints in wet mud", "B) peeled pine bark beside a burrow", "C) a blank dream from last year", "D) chewed acorn shells under an oak"], "answer": "A, B, and D", "why": "Footprints, peeled bark, and chewed shells are observable physical clues."}, {"cat": "Apply", "stem": "When would someone need to patch something? (Choose 1–3 boxes)", "choices": ["A) when a backpack pocket has a small rip", "B) when a bike tire has a tiny pinhole", "C) when reading a brand-new library book", "D) when a tent screen has a torn corner"], "answer": "A, B, and D", "why": "A ripped pocket, punctured tire, and torn tent screen all need patching."}, {"cat": "Apply", "stem": "Which actions show a rescue helper ready for action? (Choose 1–3 boxes)", "choices": ["A) training a search dog every week", "B) checking radios and flashlights first", "C) ignoring warning signs on steep rocks", "D) sending a clear whistle signal"], "answer": "A, B, and D", "why": "Training, checking gear, and clear signaling keep rescues safe and fast."}], "roster": [{"unit": 1, "title": "Pine Creek Trail Watch", "theme": "Trail & Field Safety", "genre": "Realistic Adventure", "cw_units": "CW 3A U1-8", "word_count": 10}, {"unit": 2, "title": "Harbor Weather Station", "theme": "Weather & Coastal Care", "genre": "Science Narrative", "cw_units": "CW 3A U9-16", "word_count": 10}, {"unit": 3, "title": "The Rooftop Solar Garden", "theme": "Community Ecology", "genre": "Informational Story", "cw_units": "CW 3A U17-24", "word_count": 10}, {"unit": 4, "title": "Canyon Fossil Hunters", "theme": "Earth History & Clues", "genre": "Discovery Nonfiction", "cw_units": "CW 3A U25-32", "word_count": 10}, {"unit": 5, "title": "Night-Sky Observers", "theme": "Stars & Navigation", "genre": "Science & Folktale", "cw_units": "CW 3A U33-40", "word_count": 10}, {"unit": 6, "title": "Bridges Across the Valley", "theme": "Design & Engineering", "genre": "History & Craft", "cw_units": "CW 3A U41-48", "word_count": 10}]};
+    const aud = document.getElementById('hubAudio');
+    const podAud = document.getElementById('podAudio');
+    let activeCues = [];
+    let activeMode = 'none';
+
+    function escH(s) {
+      const d = document.createElement('div');
+      d.textContent = s == null ? '' : String(s);
+      return d.innerHTML;
+    }
+
+    function clearHighlights() {
+      document.querySelectorAll('.sent-span.playing').forEach(el => el.classList.remove('playing'));
+    }
+
+    function stopAllAudio() {
+      activeMode = 'none';
+      activeCues = [];
+      try { aud.pause(); aud.currentTime = 0; } catch(e) {}
+      try { podAud.pause(); } catch(e) {}
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      clearHighlights();
+    }
+
+    function playPodcastRate(rate) {
+      stopAllAudio();
+      podAud.playbackRate = rate;
+      podAud.currentTime = 0;
+      podAud.play().catch(() => {});
+    }
+
+    function playWord(idx, rate) {
+      stopAllAudio();
+      const w = HUB.unit.words[idx];
+      aud.src = w.mp3;
+      aud.playbackRate = rate;
+      aud.play().catch(() => {});
+    }
+
+    function playSentence(idx, rate) {
+      stopAllAudio();
+      const c = HUB.unit.cues[idx];
+      const el = document.getElementById('sent_' + idx);
+      if (el) el.classList.add('playing');
+      aud.onended = () => { if (el) el.classList.remove('playing'); };
+      aud.src = c.sent_mp3;
+      aud.playbackRate = rate;
+      aud.play().catch(() => {});
+    }
+
+    function playKaraokeTrack(rate) {
+      stopAllAudio();
+      activeMode = rate < 0.95 ? '085' : '100';
+      activeCues = HUB.unit.cues;
+      aud.onended = () => { clearHighlights(); activeMode = 'none'; };
+      aud.src = activeMode === '085' ? HUB.unit.story085Mp3 : HUB.unit.story100Mp3;
+      aud.playbackRate = 1.0;
+      aud.play().catch(() => {});
+    }
+
+    aud.addEventListener('timeupdate', () => {
+      if (activeMode === 'none' || !activeCues.length) return;
+      const t = aud.currentTime;
+      const isSlow = activeMode === '085';
+      let hit = -1;
+      for (let i = 0; i < activeCues.length; i++) {
+        const st = isSlow ? activeCues[i].start_085x : activeCues[i].start_100x;
+        const en = isSlow ? activeCues[i].end_085x : activeCues[i].end_100x;
+        if (t >= st && t <= en + 0.12) { hit = i; break; }
+      }
+      clearHighlights();
+      if (hit >= 0) {
+        const el = document.getElementById('sent_' + hit);
+        if (el) el.classList.add('playing');
+      }
+    });
+
+    function switchTab(t) {
+      document.getElementById('audioPane').style.display = t === 'audio' ? 'block' : 'none';
+      document.getElementById('gamesPane').style.display = t === 'games' ? 'block' : 'none';
+      document.getElementById('tabAudio').classList.toggle('active', t === 'audio');
+      document.getElementById('tabGames').classList.toggle('active', t === 'games');
+      if (t === 'games') drawHubGame();
+    }
+
+    // Populate Unit 1 Shades, Story, Helpers, Words, Roster
+    document.getElementById('shadesStrip').innerHTML = HUB.unit.shades.map((s, i) => `
+      <div class="shade-step">
+        <div style="font-size:11px;font-weight:700;color:#964A35;">SHADE ${i + 1}</div>
+        <strong style="font-size:15px;color:#124247;">${escH(s.word)}</strong>
+        <div style="color:#475569;margin-top:2px;">${escH(s.gloss)}</div>
+      </div>
+    `).join('');
+
+    document.getElementById('storyKaraokeBody').innerHTML = HUB.unit.cues.map((c, idx) =>
+      `<span class="sent-span" id="sent_${idx}" onclick="playSentence(${idx}, 1.0)" title="Tap to listen">${escH(c.text)}</span>`
+    ).join(' ');
+
+    document.getElementById('helpersGrid').innerHTML = HUB.unit.helpers.map(h =>
+      `<div class="helper-item"><strong>${escH(h.phrase)}</strong> – ${escH(h.gloss)}</div>`
+    ).join('');
+
+    document.getElementById('wordsContainer').innerHTML = HUB.unit.words.map((w, idx) => {
+      const syn = w.synonyms && w.synonyms.length ? `<strong>Synonyms:</strong> ${escH(w.synonyms.join(', '))}` : '';
+      const ant = w.antonyms && w.antonyms.length ? ` · <strong>Antonyms:</strong> ${escH(w.antonyms.join(', '))}` : '';
+      const sense2 = w.def2 ? `
+        <div class="sense-box"><strong>2. (${escH(w.pos2)})</strong> ${escH(w.def2)} ${w.kr2 ? `<span class="kr-pill">${escH(w.kr2)}</span>` : ''}</div>
+        <div class="ex-box"><strong>Example 2:</strong> ${escH(w.ex2)}</div>
+      ` : '';
+      return `
+        <div class="word-card">
+          <div class="word-photo-wrap"><img src="${escH(w.photo)}" alt="${escH(w.w)}" loading="lazy"/></div>
+          <div>
+            <div>
+              <strong style="font-size:18px;color:#124247;">${w.idx}. ${escH(w.w)}</strong>
+              <span style="color:#64748B;font-size:13px;margin-left:4px;">/${escH(w.pron)}/ · ${escH(w.pos)}</span>
+              ${w.kr ? `<span class="kr-pill">${escH(w.kr)}</span>` : ''}
+            </div>
+            <div class="sense-box"><strong>${w.def2 ? '1. ' : 'Meaning: '}</strong>${escH(w.def)}</div>
+            <div class="ex-box"><strong>Example:</strong> ${escH(w.ex)}</div>
+            ${sense2}
+            <div class="meta-row">${syn}${ant} · <strong>Go Together:</strong> ${escH(w.collocation)}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;white-space:nowrap;">
+            <button onclick="playWord(${idx}, 1.0)">▶ 1.0x</button>
+            <button class="slow" onclick="playWord(${idx}, 0.85)">🐢 0.85x</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById('rosterGrid').innerHTML = HUB.roster.map(r => `
+      <div class="roster-card" style="${r.unit === 1 ? 'border-color:#1D636B;background:#EAF4F5;' : ''}">
+        <div style="font-size:11px;font-weight:700;color:#964A35;">UNIT ${r.unit} · ${escH(r.cw_units)}</div>
+        <strong style="font-size:14.5px;color:#0F172A;">${escH(r.title)}</strong>
+        <div style="color:#475569;margin-top:3px;">${escH(r.theme)} · ${escH(r.genre)}</div>
+      </div>
+    `).join('');
+
+    // 4-Game Practice Studio
+    let hg = 0, hFc = 0, hFlip = false, hSel = null, hQi = 0, hQs = 0, hSi = 0;
+    function setHubG(m) {
+      hg = m; hFc = 0; hFlip = false; hQi = 0; hQs = 0; hSi = 0; hSel = null;
+      [0, 1, 2, 3].forEach(i => { document.getElementById('hg' + i).className = i === m ? '' : 'slow'; });
+      drawHubGame();
+    }
+    function drawHubGame() {
+      const st = document.getElementById('hubGameStage');
+      const ws = HUB.unit.words;
+      if (hg === 0) {
+        const w = ws[hFc % ws.length];
+        st.innerHTML = `<div class="hfc-scene" onclick="hFlip=!hFlip;document.getElementById('hfcIn').classList.toggle('flipped',hFlip);">
+          <div class="hfc-inner ${hFlip ? 'flipped' : ''}" id="hfcIn">
+            <div class="hfc-face front">
+              <img src="${escH(w.photo)}" alt="${escH(w.w)}" style="max-height:110px;max-width:180px;object-fit:contain;border-radius:8px;margin-bottom:8px;"/>
+              <div style="font-size:32px;font-weight:800;color:#124247;">${escH(w.w)}</div>
+              <div style="color:#64748B;margin-top:4px;">/${escH(w.pron)}/ · ${escH(w.pos)} (Tap to flip)</div>
+            </div>
+            <div class="hfc-face back">
+              <div style="font-size:19px;font-weight:700;color:#0F172A;">${escH(w.def)} ${w.kr ? '(' + escH(w.kr) + ')' : ''}</div>
+              <div style="margin-top:8px;color:#475569;font-style:italic;">"${escH(w.ex)}"</div>
+              ${w.def2 ? `<div style="margin-top:8px;font-size:13.5px;color:#0F766E;"><strong>Sense 2 (${escH(w.pos2)}):</strong> ${escH(w.def2)}</div>` : ''}
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:12px;">
+          <button class="slow" onclick="hFc=(hFc+HUB.unit.words.length-1)%HUB.unit.words.length;hFlip=false;drawHubGame()">◀ Prev</button>
+          <button onclick="playWord(hFc%HUB.unit.words.length, 0.95)">🔊 Listen</button>
+          <button class="slow" onclick="hFc=(hFc+1)%HUB.unit.words.length;hFlip=false;drawHubGame()">Next ▶</button>
+        </div>`;
+      } else if (hg === 1) {
+        const pick = [...ws].sort(() => Math.random() - 0.5).slice(0, 6);
+        const tiles = [];
+        pick.forEach((w, i) => { tiles.push({id: i, t: 'w', txt: w.w, mp3: w.mp3}); tiles.push({id: i, t: 'd', txt: w.def}); });
+        tiles.sort(() => Math.random() - 0.5);
+        st.innerHTML = `<div style="font-weight:700;color:#475569;">Match each Unit 1 word with its definition!</div><div class="tile-grid" id="hmGrid"></div><button style="margin-top:12px;" onclick="drawHubGame()">🔄 New Board</button>`;
+        const g = document.getElementById('hmGrid');
+        tiles.forEach(it => {
+          const d = document.createElement('div'); d.className = 'tile'; d.textContent = it.txt;
+          d.onclick = () => {
+            if (d.classList.contains('done')) return;
+            if (!hSel) { hSel = {el: d, it}; d.classList.add('sel'); }
+            else if (hSel.el === d) { d.classList.remove('sel'); hSel = null; }
+            else if (hSel.it.id === it.id && hSel.it.t !== it.t) {
+              d.classList.add('done'); hSel.el.classList.remove('sel'); hSel.el.classList.add('done');
+              const mp3 = it.mp3 || hSel.it.mp3;
+              if (mp3) { stopAllAudio(); aud.src = mp3; aud.playbackRate = 1.0; aud.play().catch(() => {}); }
+              hSel = null;
+            } else { hSel.el.classList.remove('sel'); hSel = null; }
+          };
+          g.appendChild(d);
+        });
+      } else if (hg === 2) {
+        const qs = HUB.quiz;
+        const q = qs[hQi % qs.length];
+        st.innerHTML = `<div style="font-size:13px;font-weight:700;color:#64748B;">${escH(q.cat)} · Item ${(hQi % qs.length) + 1}/${qs.length} · Score: ${hQs}</div>
+          <div style="font-size:17px;font-weight:700;margin:8px 0 12px 0;">${escH(q.stem)}</div>
+          <div class="tile-grid" id="hqCh"></div>
+          <div id="hqFb" style="margin-top:10px;font-weight:700;"></div>`;
+        const ch = document.getElementById('hqCh');
+        q.choices.forEach(c => {
+          const b = document.createElement('div'); b.className = 'tile'; b.textContent = c;
+          b.onclick = () => {
+            const letter = c.trim()[0].toUpperCase();
+            const ansLetters = q.answer.toUpperCase().match(/\b[A-D]\b/g) || [q.answer.trim()[0].toUpperCase()];
+            const ok = ansLetters.includes(letter);
+            document.getElementById('hqFb').innerHTML = ok
+              ? `<span style="color:#059669;">STRONG! Answer: ${escH(q.answer)}</span> <button onclick="hQi++;drawHubGame()">Next ▶</button>`
+              : `<span style="color:#DC2626;">NOT QUITE — check the trail clues!</span>`;
+            if (ok) hQs++;
+          };
+          ch.appendChild(b);
+        });
+      } else {
+        const w = ws[hSi % ws.length];
+        st.innerHTML = `<div style="color:#475569;">Read the meaning &amp; tap Hear Word, then spell it:</div>
+          <div style="font-size:18px;font-weight:700;margin:8px 0;">"${escH(w.def)}" ${w.kr ? '(' + escH(w.kr) + ')' : ''}</div>
+          <button style="margin-bottom:10px;" onclick="playWord(hSi%HUB.unit.words.length, 0.85)">🔊 Hear Word (0.85x)</button>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <input id="hSpIn" placeholder="${w.w.length} letters..." style="font-size:16px;padding:8px 10px;border:2px solid #94A3B8;border-radius:7px;"/>
+            <button onclick="chkHubSp('${w.w}')">Check</button>
+            <button class="slow" onclick="hSi++;drawHubGame()">Next ▶</button>
+          </div>
+          <div id="hSpFb" style="margin-top:8px;font-weight:700;"></div>`;
+      }
+    }
+    function chkHubSp(ans) {
+      const v = (document.getElementById('hSpIn').value || '').trim().toLowerCase();
+      document.getElementById('hSpFb').innerHTML = v === ans.toLowerCase()
+        ? `<span style="color:#059669;">STRONG! "${escH(ans)}"</span> <button onclick="hSi++;drawHubGame()">Next ▶</button>`
+        : `<span style="color:#DC2626;">NOT QUITE — starts with "${escH(ans.slice(0, 2))}..."</span>`;
+    }
+    if (window.location.hash === '#games') switchTab('games');
+  </script>
+</body>
+</html>
