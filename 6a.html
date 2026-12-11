@@ -22,10 +22,11 @@
     .mode-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; border-bottom: 1.5px solid #E2E8F0; padding-bottom: 12px; }
     .word-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
     .w-card { background: #FFFFFF; border: 1px solid #CBD5E1; border-top: 4px solid var(--col); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
-    .w-imgs { display: flex; gap: 8px; align-items: center; justify-content: center; background: #F8FAFC; border-radius: 8px; padding: 8px; min-height: 128px; }
-    .w-imgs img { max-height: 116px; max-width: 100%; width: auto; object-fit: contain; border-radius: 6px; }
-    .dual-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
-    .dual-cell { position: relative; text-align: center; background: #FFF; border: 1px solid #E2E8F0; border-radius: 6px; padding: 4px; }
+    .w-imgs { display: flex; gap: 8px; align-items: center; justify-content: center; background: #F8FAFC; border-radius: 8px; padding: 8px; min-height: 126px; }
+    .w-imgs > img { width: 146px; height: 110px; object-fit: contain; border-radius: 6px; border: 1px solid #E2E8F0; background: #FFF; }
+    .dual-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; justify-items: center; }
+    .dual-cell { position: relative; width: 146px; height: 110px; background: #FFF; border: 1px solid #E2E8F0; border-radius: 6px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .dual-cell img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .dual-badge { position: absolute; top: 4px; left: 4px; background: var(--col); color: #FFF; font-size: 11px; font-weight: 800; width: 19px; height: 19px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
     .kr-tag { display: none; background: #FFF8EB; border: 1px solid #F59E0B; color: #92400E; font-weight: 700; font-size: 12.5px; padding: 2px 9px; border-radius: 999px; margin-top: 4px; }
     body.show-kr .kr-tag { display: inline-block; }
