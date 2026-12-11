@@ -3,398 +3,279 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>APPLE Word Explorers 3A — Audio, Video &amp; Practice Hub</title>
+  <title>APPLE English Word Explorers — Book 3A (Signal &amp; Context) Audio &amp; Study Hub</title>
   <style>
+    :root { --col: #0D9488; --ink: #0F172A; --paper: #FAF8F4; }
     * { box-sizing: border-box; }
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 980px; margin: 0 auto; padding: 16px; background: #FAF9F5; color: #1E293B; }
-    .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 13px; }
-    .topbar a { color: #1D636B; text-decoration: none; font-weight: 700; }
-    .hdr { background: linear-gradient(135deg, #124247 0%, #1D636B 100%); color: #FFF; padding: 20px 24px; border-radius: 16px; border-bottom: 5px solid #964A35; margin-bottom: 14px; box-shadow: 0 4px 16px rgba(15,23,42,0.12); }
-    .mode-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .mode-btn { flex: 1; min-width: 170px; padding: 11px 14px; border-radius: 10px; border: 2px solid #CBD5E1; background: #FFF; color: #0F172A; font-weight: 700; font-size: 13.5px; cursor: pointer; text-align: center; text-decoration: none; }
-    .mode-btn.active { border-color: #1D636B; background: #EAF4F5; color: #124247; }
-    .mode-btn.sb-link { background: #0F172A; color: #FDE68A; border-color: #0F172A; }
-    .nav-pills { position: sticky; top: 8px; z-index: 20; display: flex; flex-wrap: wrap; gap: 6px; background: rgba(255,255,255,0.96); backdrop-filter: blur(6px); padding: 8px 12px; border-radius: 10px; border: 1px solid #CBD5E1; margin-bottom: 16px; align-items: center; }
-    .nav-pills a { text-decoration: none; background: #EAF4F5; color: #124247; font-weight: 700; font-size: 12.5px; padding: 6px 11px; border-radius: 99px; border: 1px solid #99F6E4; }
-    .unit-box { background: #FFF; border: 1px solid #CBD5E1; border-radius: 14px; padding: 18px 20px; margin-bottom: 18px; scroll-margin-top: 64px; }
-    .u-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 2px solid #F1F5F9; margin-bottom: 14px; }
-    .media-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 14px; margin-bottom: 16px; }
-    .media-card { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 12px 14px; }
-    .media-card video { width: 100%; border-radius: 8px; background: #0F172A; display: block; }
-    .p-card { background: #F8FAFC; border: 1px solid #E2E8F0; border-left: 5px solid #1D636B; border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; font-size: 15px; line-height: 1.72; color: #1E293B; }
-    .sent-span { padding: 2px 4px; border-radius: 4px; cursor: pointer; transition: background 0.15s; }
-    .sent-span:hover { background: #E0F2FE; }
-    .sent-span.playing { background: #FEF08A; color: #0F172A; font-weight: 700; box-shadow: 0 0 0 2px rgba(245,158,11,0.35); }
-    .helper-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; margin-top: 10px; }
-    .helper-item { background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 8px; padding: 8px 10px; font-size: 12.8px; }
-    .word-card { display: grid; grid-template-columns: 165px 1fr auto; gap: 14px; align-items: start; padding: 14px; border: 1px solid #E2E8F0; border-radius: 12px; margin-bottom: 12px; background: #FFFFFF; }
-    .word-photo-wrap { width: 165px; height: 122px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-    .word-photo-wrap img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
-    .kr-pill { display: inline-block; background: #FEF3C7; color: #92400E; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 99px; margin-left: 6px; }
-    .sense-box { margin-top: 6px; font-size: 13.5px; color: #334155; }
-    .ex-box { margin-top: 5px; background: #F8FAFC; border-left: 3px solid #1D636B; padding: 5px 9px; border-radius: 4px; font-size: 13px; color: #475569; }
-    .meta-row { margin-top: 6px; font-size: 12.3px; color: #475569; }
-    button { background: #1D636B; color: #FFF; border: none; padding: 7px 12px; border-radius: 7px; cursor: pointer; font-weight: 600; font-size: 12.5px; }
-    button.slow { background: #475569; }
-    button.stop { background: #DC2626; margin-left: auto; }
-    .shades-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
-    .shade-step { background: #EAF4F5; border: 1px solid #99F6E4; border-radius: 8px; padding: 8px 10px; text-align: center; font-size: 12.5px; }
-    .roster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
-    .roster-card { background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 10px; padding: 12px; font-size: 13px; }
-    .g-card { background: #FFF; border: 1px solid #CBD5E1; border-radius: 12px; padding: 18px; }
-    .tile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 10px; margin-top: 12px; }
-    .tile { padding: 13px; border: 2px solid #CBD5E1; border-radius: 10px; background: #F8FAFC; cursor: pointer; font-weight: 700; font-size: 13.5px; text-align: center; min-height: 68px; display: flex; align-items: center; justify-content: center; color: #0F172A; }
-    .tile.sel { border-color: #2563EB; background: #EFF6FF; }
-    .tile.done { border-color: #10B981; background: #ECFDF5; color: #065F46; opacity: 0.65; pointer-events: none; }
-    .hfc-scene { perspective: 1000px; cursor: pointer; }
-    .hfc-inner { position: relative; min-height: 230px; transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(0.22,1,0.36,1); }
-    .hfc-inner.flipped { transform: rotateY(180deg); }
-    .hfc-face { position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; border: 2.5px solid #1D636B; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: #F8FAFC; }
-    .hfc-face.back { transform: rotateY(180deg); background: #F0FDFA; border-color: #0D9488; }
-    @media (max-width: 720px) {
-      .media-grid { grid-template-columns: 1fr; }
-      .word-card { grid-template-columns: 1fr; }
-      .word-photo-wrap { width: 100%; height: 170px; }
-      .shades-strip { grid-template-columns: 1fr 1fr; }
-    }
+    body { margin: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--paper); color: var(--ink); }
+    .topbar { background: #FFFFFF; border-bottom: 3px solid var(--col); padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 10px rgba(15,23,42,0.06); }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+    .brand img { height: 34px; width: auto; display: block; }
+    .brand-title { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
+    .brand-title span { color: var(--col); }
+    .pill-btn { border: 1.5px solid var(--col); background: #FFFFFF; color: var(--ink); padding: 7px 13px; border-radius: 999px; font-weight: 700; font-size: 13px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
+    .pill-btn.active, .pill-btn:hover { background: var(--col); color: #FFFFFF; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 18px 48px; }
+    .hero-card { background: #FFFFFF; border: 1.5px solid #E2E8F0; border-left: 7px solid var(--col); border-radius: 14px; padding: 18px 22px; display: grid; grid-template-columns: 118px 1fr; gap: 20px; align-items: center; margin-bottom: 18px; box-shadow: 0 4px 14px rgba(15,23,42,0.05); }
+    .hero-cover { width: 118px; border-radius: 8px; border: 1px solid #CBD5E1; box-shadow: 0 4px 12px rgba(15,23,42,0.12); display: block; }
+    .unit-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .mode-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; border-bottom: 1.5px solid #E2E8F0; padding-bottom: 12px; }
+    .word-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+    .w-card { background: #FFFFFF; border: 1px solid #CBD5E1; border-top: 4px solid var(--col); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .w-imgs { display: flex; gap: 8px; align-items: center; justify-content: center; background: #F8FAFC; border-radius: 8px; padding: 8px; min-height: 128px; }
+    .w-imgs img { max-height: 116px; max-width: 100%; width: auto; object-fit: contain; border-radius: 6px; }
+    .dual-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+    .dual-cell { position: relative; text-align: center; background: #FFF; border: 1px solid #E2E8F0; border-radius: 6px; padding: 4px; }
+    .dual-badge { position: absolute; top: 4px; left: 4px; background: var(--col); color: #FFF; font-size: 11px; font-weight: 800; width: 19px; height: 19px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .kr-tag { display: none; background: #FFF8EB; border: 1px solid #F59E0B; color: #92400E; font-weight: 700; font-size: 12.5px; padding: 2px 9px; border-radius: 999px; margin-top: 4px; }
+    body.show-kr .kr-tag { display: inline-block; }
+    .story-box { background: #FFFFFF; border: 1.5px solid #CBD5E1; border-left: 6px solid var(--col); border-radius: 12px; padding: 20px 24px; line-height: 1.75; font-size: 17px; }
+    .helper-strip { background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 10px; padding: 12px 16px; margin-bottom: 14px; font-size: 14px; }
+    .game-card { background: #FFFFFF; border: 1.5px solid #CBD5E1; border-radius: 14px; padding: 20px; text-align: center; }
+    .tile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 12px; }
+    .tile { background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 10px; padding: 12px; font-weight: 600; cursor: pointer; text-align: left; }
+    .tile:hover { border-color: var(--col); background: #FFFFFF; }
+    .tile.done { background: #ECFDF5; border-color: #059669; color: #065F46; }
+    @media (max-width: 640px) { .hero-card { grid-template-columns: 1fr; text-align: center; } .hero-cover { margin: 0 auto; } }
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <a href="./">← APPLE Word Explorers Hub</a>
-    <span>Book 3A · Unit 1 Audio, Video &amp; 4-Game Studio</span>
-  </div>
-  <div class="hdr">
-    <div style="font-size:11.5px;letter-spacing:1.2px;color:#FDE68A;font-weight:700;">APPLE WORD EXPLORERS · BOOK 3A · 6-UNIT EDITION</div>
-    <h1 style="margin:4px 0 6px 0;font-size:25px;">Signal &amp; Context</h1>
-    <div style="font-size:13.5px;opacity:0.95;">Watch the Unit 1 Opener Video, listen to the <strong>2-Host Study Podcast</strong>, follow the <strong>0.85x / 1.0x Story Karaoke</strong>, and practice in the <strong>4-Game Studio</strong>.</div>
-  </div>
-  <div class="mode-bar">
-    <button class="mode-btn active" id="tabAudio" onclick="switchTab('audio')">🎧 Audio, Video &amp; Story</button>
-    <button class="mode-btn" id="tabGames" onclick="switchTab('games')">🎮 4-Game Practice Studio</button>
-    <a class="mode-btn sb-link" href="./hub_3a/smartboard.html">🖥 Teacher Smartboard eBook</a>
-  </div>
-
-  <div id="audioPane">
-    <div class="nav-pills">
-      <a href="#u1">Unit 1 · Pine Creek Trail Watch</a>
-      <a href="#story-card">Story Karaoke</a>
-      <a href="#words-list">10 Word Cards</a>
-      <a href="#roadmap">6-Unit Roadmap</a>
-      <button class="stop" onclick="stopAllAudio()">⏹ Stop Audio</button>
-    </div>
-
-    <div class="unit-box" id="u1">
-      <div class="u-head">
-        <div>
-          <div style="font-size:12px;font-weight:700;color:#964A35;">UNIT 1 · TRAIL &amp; FIELD SAFETY · CW 3A U1–U8</div>
-          <h2 style="margin:2px 0 0 0;font-size:21px;color:#124247;">Pine Creek Trail Watch</h2>
-        </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button class="slow" onclick="playKaraokeTrack(0.85)">🐢 Story 0.85x</button>
-          <button onclick="playKaraokeTrack(1.0)">📖 Story 1.0x</button>
-        </div>
-      </div>
-
-      <div class="media-grid">
-        <div class="media-card">
-          <div style="font-size:12.5px;font-weight:700;color:#124247;margin-bottom:6px;">🎬 Unit 1 Opener Video</div>
-          <video controls playsinline preload="metadata" poster="./hub_3a/photos/3a_v12_u1_hero.jpg">
-            <source src="./hub_3a/video/u1_opener.mp4" type="video/mp4"/>
-          </video>
-        </div>
-        <div class="media-card" style="display:flex;flex-direction:column;justify-content:space-between;background:#F0FDFA;border-color:#99F6E4;">
-          <div>
-            <div style="font-size:11.5px;font-weight:700;color:#0F766E;letter-spacing:0.6px;">2-HOST STUDY PODCAST</div>
-            <h3 style="margin:4px 0 6px 0;font-size:17px;color:#0F172A;">🎙️ Pine Creek Trail Watch Deep-Dive</h3>
-            <p style="margin:0 0 10px 0;font-size:13.2px;color:#334155;line-height:1.5;">Aria and Guy introduce all 10 Unit 1 words, our 6 double-duty noun/verb words, and the Shades of Care ladder.</p>
-          </div>
-          <div>
-            <audio id="podAudio" controls preload="metadata" style="width:100%;margin-bottom:8px;" src="./hub_3a/audio/u1_podcast.mp3"></audio>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button class="slow" onclick="playPodcastRate(0.85)">🐢 0.85x</button>
-              <button style="background:#0F766E;" onclick="playPodcastRate(1.0)">🎧 1.0x</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="shades-strip" id="shadesStrip"></div>
-
-      <div class="p-card" id="story-card">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-          <div>
-            <strong style="font-size:16.5px;color:#124247;">📖 The Pine Creek Signal</strong>
-            <span style="font-size:12px;color:#64748B;margin-left:6px;">(Tap any sentence or press 0.85x / 1.0x for live karaoke!)</span>
-          </div>
-          <div style="display:flex;gap:6px;">
-            <button class="slow" onclick="playKaraokeTrack(0.85)">🐢 0.85x Karaoke</button>
-            <button onclick="playKaraokeTrack(1.0)">▶ 1.0x Karaoke</button>
-          </div>
-        </div>
-        <div id="storyKaraokeBody"></div>
-        <div style="margin-top:12px;font-size:12.5px;font-weight:700;color:#92400E;">Reading Helper Phrases</div>
-        <div class="helper-grid" id="helpersGrid"></div>
-      </div>
-
-      <h3 id="words-list" style="margin:6px 0 12px 0;font-size:17.5px;color:#124247;">Unit 1 Core Words (10 Polysemous &amp; Trail Safety Words)</h3>
-      <div id="wordsContainer"></div>
-    </div>
-
-    <div class="unit-box" id="roadmap">
-      <h3 style="margin:0 0 10px 0;font-size:17px;color:#124247;">Book 3A · 6-Unit Semester Map (CW 3A U1–U48)</h3>
-      <div class="roster-grid" id="rosterGrid"></div>
-    </div>
-  </div>
-
-  <div id="gamesPane" style="display:none;">
-    <div class="g-card">
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center;">
-        <button id="hg0" onclick="setHubG(0)">1. Flashcard Flip</button>
-        <button id="hg1" class="slow" onclick="setHubG(1)">2. Meaning Match</button>
-        <button id="hg2" class="slow" onclick="setHubG(2)">3. Context &amp; Polysemy Quiz</button>
-        <button id="hg3" class="slow" onclick="setHubG(3)">4. Spelling &amp; Shades</button>
-      </div>
-      <div id="hubGameStage"></div>
-    </div>
-  </div>
-
   <audio id="hubAudio" preload="none"></audio>
+  <div class="topbar">
+    <a class="brand" href="./index.html">
+      <img src="./apple_logo_ringless_trimmed.png" draggable="false" alt="APPLE"/>
+      <div class="brand-title">APPLE English <span>Word Explorers</span> · Book 3A</div>
+    </a>
+    <div style="margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+      <a class="pill-btn" href="./index.html">← All 16 Books</a>
+      <a class="pill-btn" href="./hub_3a/smartboard.html" style="background:#0F172A;color:#FFF;">Teacher Smartboard</a>
+      <button class="pill-btn" id="krToggleBtn" onclick="toggleKr()">Teacher Korean Helper</button>
+      <button class="pill-btn" onclick="stopAll()">Stop Audio</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="hero-card">
+      <img class="hero-cover" src="./hub_3a/cover.jpg" draggable="false" alt="Book 3A Cover"/>
+      <div>
+        <div style="font-size:12px;font-weight:800;letter-spacing:0.09em;color:var(--col);text-transform:uppercase;">Book 3A · Clear Turquoise Teal · 60 Core Words · 6 Units</div>
+        <h1 style="margin:4px 0 6px;font-size:26px;">Signal &amp; Context</h1>
+        <div style="color:#475569;font-size:14.5px;line-height:1.5;">APPLE Word Explorers Book 3A builds sixty high-utility academic and multiple-meaning words across six cohesive units. Every unit pairs example-matched visuals with context-clue practice, shades of meaning, on-level two-page readings, and guided writing.</div>
+      </div>
+    </div>
+
+    <div class="unit-tabs" id="unitTabs"></div>
+    <div class="mode-tabs">
+      <button class="pill-btn active" id="tab-words" onclick="setMode('words')">1. Core Words &amp; Audio (10)</button>
+      <button class="pill-btn" id="tab-story" onclick="setMode('story')">2. Story Read-Along (0.85x / 1.0x)</button>
+      <button class="pill-btn" id="tab-games" onclick="setMode('games')">3. 4-Game Practice Studio</button>
+    </div>
+
+    <div id="mainStage"></div>
+  </div>
+
   <script>
-    const HUB = {"bookCode": "3A", "bookTitle": "Signal & Context", "unit": {"num": 1, "anchor": "u1", "title": "Pine Creek Trail Watch", "theme": "Trail & Field Safety", "genre": "Realistic Adventure", "cwRange": "U1-U8", "bigQuestion": "How do careful walkers spot clues, warn others, and help each other on a park path?", "passageTitle": "The Pine Creek Signal", "heroPhoto": "./hub_3a/photos/3a_v12_u1_hero.jpg", "storyPhoto": "./hub_3a/photos/3a_v12_u1_story.jpg", "videoMp4": "./hub_3a/video/u1_opener.mp4", "podcastMp3": "./hub_3a/audio/u1_podcast.mp3", "story100Mp3": "./hub_3a/audio/u1_story_100x.mp3", "story085Mp3": "./hub_3a/audio/u1_story_085x.mp3", "cues": [{"index": 0, "text": "On Saturday morning, a blue train stopped near Pine Park.", "sent_mp3": "./hub_3a/audio/u1_s00.mp3", "start_100x": 0.0, "end_100x": 4.512, "start_085x": 0.0, "end_085x": 5.308}, {"index": 1, "text": "Jisoo and Minho stepped off with their teacher, Mr.", "sent_mp3": "./hub_3a/audio/u1_s01.mp3", "start_100x": 4.762, "end_100x": 8.794, "start_085x": 5.602, "end_085x": 10.346}, {"index": 2, "text": "Park, and his smart dog, Bori.", "sent_mp3": "./hub_3a/audio/u1_s02.mp3", "start_100x": 9.044, "end_100x": 12.164, "start_085x": 10.64, "end_085x": 14.311}, {"index": 3, "text": "Today the class would explore the forest path and learn how to stay safe outdoors.", "sent_mp3": "./hub_3a/audio/u1_s03.mp3", "start_100x": 12.414, "end_100x": 18.006, "start_085x": 14.605, "end_085x": 21.184}, {"index": 4, "text": "Before walking across a small wood bridge, Mr.", "sent_mp3": "./hub_3a/audio/u1_s04.mp3", "start_100x": 18.256, "end_100x": 22.216, "start_085x": 21.478, "end_085x": 26.136}, {"index": 5, "text": "Park held up his paper list.", "sent_mp3": "./hub_3a/audio/u1_s05.mp3", "start_100x": 22.466, "end_100x": 25.25, "start_085x": 26.431, "end_085x": 29.706}, {"index": 6, "text": "\"Always check your bag for water, a map, and a light before we walk,\" he told the class.", "sent_mp3": "./hub_3a/audio/u1_s06.mp3", "start_100x": 25.5, "end_100x": 32.652, "start_085x": 30.0, "end_085x": 38.414}, {"index": 7, "text": "Right by the start of the path, he pointed to a bright yellow sign.", "sent_mp3": "./hub_3a/audio/u1_s07.mp3", "start_100x": 32.902, "end_100x": 37.534, "start_085x": 38.708, "end_085x": 44.158}, {"index": 8, "text": "It stood there to warn walkers about wet rocks on the hill.", "sent_mp3": "./hub_3a/audio/u1_s08.mp3", "start_100x": 37.784, "end_100x": 41.888, "start_085x": 44.452, "end_085x": 49.28}, {"index": 9, "text": "Soon the path went down to a clean, shallow creek.", "sent_mp3": "./hub_3a/audio/u1_s09.mp3", "start_100x": 42.138, "end_100x": 46.122, "start_085x": 49.574, "end_085x": 54.261}, {"index": 10, "text": "Smooth gray stones sat under the clear water.", "sent_mp3": "./hub_3a/audio/u1_s10.mp3", "start_100x": 46.372, "end_100x": 50.02, "start_085x": 54.555, "end_085x": 58.847}, {"index": 11, "text": "Near a sunny patch of white flowers, Minho stopped fast.", "sent_mp3": "./hub_3a/audio/u1_s11.mp3", "start_100x": 50.27, "end_100x": 54.902, "start_085x": 59.141, "end_085x": 64.591}, {"index": 12, "text": "\"Look at the soft mud by that pine tree!\" he called.", "sent_mp3": "./hub_3a/audio/u1_s12.mp3", "start_100x": 55.152, "end_100x": 60.336, "start_085x": 64.885, "end_085x": 70.984}, {"index": 13, "text": "\"Those fresh shoe prints are clear evidence that someone left the safe path.\"", "sent_mp3": "./hub_3a/audio/u1_s13.mp3", "start_100x": 60.586, "end_100x": 65.506, "start_085x": 71.278, "end_085x": 77.066}, {"index": 14, "text": "Mr.", "sent_mp3": "./hub_3a/audio/u1_s14.mp3", "start_100x": 65.756, "end_100x": 67.628, "start_085x": 77.36, "end_085x": 79.562}, {"index": 15, "text": "Park looked closely at the rough brown tree bark and broken grass.", "sent_mp3": "./hub_3a/audio/u1_s15.mp3", "start_100x": 67.878, "end_100x": 72.294, "start_085x": 79.856, "end_085x": 85.052}, {"index": 16, "text": "\"Good eyes!\" he said.", "sent_mp3": "./hub_3a/audio/u1_s16.mp3", "start_100x": 72.544, "end_100x": 76.288, "start_085x": 85.346, "end_085x": 89.751}, {"index": 17, "text": "\"Helpers train Bori for days like this.\" He tapped Bori's vest, and the fast dog ran up the green hill, smelling around every big rock.", "sent_mp3": "./hub_3a/audio/u1_s17.mp3", "start_100x": 76.538, "end_100x": 86.594, "start_085x": 90.045, "end_085x": 101.875}, {"index": 18, "text": "Ten minutes later, Bori stopped by a tall rock wall and let out two loud barks.", "sent_mp3": "./hub_3a/audio/u1_s18.mp3", "start_100x": 86.844, "end_100x": 92.628, "start_085x": 102.169, "end_085x": 108.974}, {"index": 19, "text": "Sitting on a flat rock was a tired man holding his sore leg.", "sent_mp3": "./hub_3a/audio/u1_s19.mp3", "start_100x": 92.878, "end_100x": 97.414, "start_085x": 109.268, "end_085x": 114.605}, {"index": 20, "text": "He had tried to patch a tear in his pant leg with cloth tape.", "sent_mp3": "./hub_3a/audio/u1_s20.mp3", "start_100x": 97.664, "end_100x": 101.84, "start_085x": 114.899, "end_085x": 119.812}, {"index": 21, "text": "\"I heard your dog bark at the rocks and blew my whistle to signal for help!\" the man called.", "sent_mp3": "./hub_3a/audio/u1_s21.mp3", "start_100x": 102.09, "end_100x": 108.906, "start_085x": 120.106, "end_085x": 128.125}, {"index": 22, "text": "Mr.", "sent_mp3": "./hub_3a/audio/u1_s22.mp3", "start_100x": 109.156, "end_100x": 111.028, "start_085x": 128.419, "end_085x": 130.621}, {"index": 23, "text": "Park called the park team so they could come for a safe rescue.", "sent_mp3": "./hub_3a/audio/u1_s23.mp3", "start_100x": 111.278, "end_100x": 115.478, "start_085x": 130.915, "end_085x": 135.856}, {"index": 24, "text": "While they waited, Jisoo helped check on the man and shared her clean water.", "sent_mp3": "./hub_3a/audio/u1_s24.mp3", "start_100x": 115.728, "end_100x": 120.864, "start_085x": 136.151, "end_085x": 142.193}, {"index": 25, "text": "Watching the smooth rescue showed both kids why clear signs, good habits, and loud signals keep everyone safe.", "sent_mp3": "./hub_3a/audio/u1_s25.mp3", "start_100x": 121.114, "end_100x": 128.89, "start_085x": 142.487, "end_085x": 151.635}], "words": [{"idx": 1, "w": "explore", "pron": "ik·SPLOR", "pos": "v.", "def": "to walk or travel through a place carefully to see what is there", "ex": "Our class will explore the quiet forest path with a paper map.", "kr": "탐험하다, 답사하다", "pos2": "", "def2": "", "ex2": "", "kr2": "", "synonyms": ["search", "look around"], "antonyms": ["skip", "avoid"], "collocation": "explore a path with a map", "family": "explore / explorer", "photo": "./hub_3a/photos/3a_v12_explore.jpg", "mp3": "./hub_3a/audio/u1_w01.mp3"}, {"idx": 2, "w": "evidence", "pron": "EV·ih·dens", "pos": "n.", "def": "clues, prints, or facts that show what really happened", "ex": "Muddy boot prints by the creek were clear evidence that someone walked past.", "kr": "증거, 단서", "pos2": "", "def2": "", "ex2": "", "kr2": "", "synonyms": ["proof", "clues"], "antonyms": ["guess"], "collocation": "clear evidence of", "family": "evidence / evident", "photo": "./hub_3a/photos/3a_v12_evidence.jpg", "mp3": "./hub_3a/audio/u1_w02.mp3"}, {"idx": 3, "w": "shallow", "pron": "SHAL·oh", "pos": "adj.", "def": "not deep; having only a short space from top to bottom", "ex": "The clear stream is shallow enough to see smooth stones on the bottom.", "kr": "얕은", "pos2": "", "def2": "", "ex2": "", "kr2": "", "synonyms": ["low", "not deep"], "antonyms": ["deep"], "collocation": "shallow stream water", "family": "shallow / shallower", "photo": "./hub_3a/photos/3a_v12_shallow.jpg", "mp3": "./hub_3a/audio/u1_w03.mp3"}, {"idx": 4, "w": "warn", "pron": "WORN", "pos": "v.", "def": "to tell someone early about a danger or problem ahead", "ex": "Bright yellow signs warn walkers about wet rocks on the hill.", "kr": "경고하다, 주의를 주다", "pos2": "", "def2": "", "ex2": "", "kr2": "", "synonyms": ["alert", "caution"], "antonyms": ["ignore"], "collocation": "warn walkers about danger", "family": "warn / warning / warned", "photo": "./hub_3a/photos/3a_v12_warn.jpg", "mp3": "./hub_3a/audio/u1_w04.mp3"}, {"idx": 5, "w": "signal", "pron": "SIG·nul", "pos": "n.", "def": "a sound, light, or flag that sends a clear message", "ex": "Three whistle blows are a clear outdoor signal for help.", "kr": "신호", "pos2": "v.", "def2": "to send a message with a sound, light, flag, or hand wave", "ex2": "The guide raised an orange flag to signal to the team to stop.", "kr2": "신호를 보내다", "synonyms": ["sign", "alert"], "antonyms": [], "collocation": "signal to the team / signal for help", "family": "signal / signals / signaled", "photo": "./hub_3a/photos/3a_v12_signal_1.jpg", "mp3": "./hub_3a/audio/u1_w05.mp3"}, {"idx": 6, "w": "check", "pron": "CHEK", "pos": "v.", "def": "to look over something carefully to make sure it is safe or ready", "ex": "Always check your bag for water and a light before a walk.", "kr": "확인하다, 점검하다", "pos2": "n.", "def2": "a mark (✓) on a list showing an item is done, or a careful look", "ex2": "Put a neat green check beside each job on your checklist.", "kr2": "체크 표시(✓), 점검", "synonyms": ["inspect", "test"], "antonyms": ["skip", "miss"], "collocation": "check a bag for / put a check on a list", "family": "check / checklist / checked", "photo": "./hub_3a/photos/3a_v12_check_1.jpg", "mp3": "./hub_3a/audio/u1_w06.mp3"}, {"idx": 7, "w": "patch", "pron": "PACH", "pos": "n.", "def": "a small spot of ground or plants, or cloth sewn over a hole", "ex": "White flowers grew in a sunny patch beside the green path.", "kr": "작은 땅(밭), 헝겊 조각", "pos2": "v.", "def2": "to fix or cover a hole or rip", "ex2": "Dad helped Minho patch the hole in his bag with strong cloth.", "kr2": "기우다, 덧대어 고치다", "synonyms": ["spot", "mend"], "antonyms": ["tear", "rip"], "collocation": "patch a hole with cloth", "family": "patch / patches / patched", "photo": "./hub_3a/photos/3a_v12_patch_1.jpg", "mp3": "./hub_3a/audio/u1_w07.mp3"}, {"idx": 8, "w": "bark", "pron": "BAHRK", "pos": "v.", "def": "to make a short, loud calling sound like a dog", "ex": "The friendly dog began to bark at the loud truck outside.", "kr": "(개가) 짖다", "pos2": "n.", "def2": "the rough brown outer skin covering a tree trunk", "ex2": "Thick brown bark keeps the tall pine tree safe in winter.", "kr2": "나무껍질", "synonyms": ["yelp", "tree skin"], "antonyms": ["whisper"], "collocation": "bark at a noise / rough tree bark", "family": "bark / barks / barking", "photo": "./hub_3a/photos/3a_v12_bark_1.jpg", "mp3": "./hub_3a/audio/u1_w08.mp3"}, {"idx": 9, "w": "rescue", "pron": "RES·kyoo", "pos": "v.", "def": "to save a person or animal from danger or trouble", "ex": "Helpers came with a ladder to rescue the kitten from the tall tree.", "kr": "구조하다, 구하다", "pos2": "n.", "def2": "the act of saving someone from danger", "ex2": "The boat crew used an orange life ring during the water rescue.", "kr2": "구조, 구출", "synonyms": ["save", "help"], "antonyms": ["leave", "harm"], "collocation": "rescue someone from danger", "family": "rescue / rescuer / rescued", "photo": "./hub_3a/photos/3a_v12_rescue_1.jpg", "mp3": "./hub_3a/audio/u1_w09.mp3"}, {"idx": 10, "w": "train", "pron": "TRAYN", "pos": "v.", "def": "to teach or practice skills so a person or animal is ready", "ex": "Helpers train search dogs for park rescues every week.", "kr": "훈련하다, 가르치다", "pos2": "n.", "def2": "connected rail cars that carry people along steel tracks", "ex2": "Our morning train rode along the tracks past green hills.", "kr2": "기차, 열차", "synonyms": ["coach", "teach"], "antonyms": ["forget"], "collocation": "train a dog for / ride a train", "family": "train / trainer / training", "photo": "./hub_3a/photos/3a_v12_train_1.jpg", "mp3": "./hub_3a/audio/u1_w10.mp3"}], "shades": [{"word": "explore", "gloss": "look around a new place"}, {"word": "check", "gloss": "look over closely for safety"}, {"word": "warn", "gloss": "tell others about danger"}, {"word": "rescue", "gloss": "save someone from trouble"}], "helpers": [{"phrase": "wood bridge", "gloss": "a small bridge made of wood for walking over water"}, {"phrase": "shoe prints", "gloss": "foot marks left in soft mud where someone walked"}, {"phrase": "cloth tape", "gloss": "strong tape used to cover or fix a rip"}, {"phrase": "park team", "gloss": "helpers who keep visitors safe in a park"}]}, "quiz": [{"cat": "Meaning", "stem": "When a park leader waves a flag to signal to the group, she _____.", "choices": ["A) sends a clear message", "B) hides behind a pine tree", "C) drops her bag in the creek", "D) forgets to bring water"], "answer": "A) sends a clear message", "why": "Signal means to send a message with a sound, light, or flag."}, {"cat": "Meaning", "stem": "Before crossing a wood bridge, careful walkers check the boards to _____.", "choices": ["A) paint the wood bright purple", "B) make sure they are safe and strong", "C) run across with their eyes shut", "D) throw stones into the mud"], "answer": "B) make sure they are safe and strong", "why": "Check means to look over carefully to make sure something is safe."}, {"cat": "Meaning", "stem": "If you train a search dog every morning, you _____.", "choices": ["A) leave the dog alone inside", "B) ride a fast train to town", "C) teach and practice skills over time", "D) cover the dog with tree bark"], "answer": "C) teach and practice skills over time", "why": "Train as a verb means teaching and practicing skills regularly."}, {"cat": "Meaning", "stem": "Thick rough bark helps a pine tree by _____.", "choices": ["A) keeping the trunk safe from wind and cold", "B) barking loudly at passing trucks", "C) digging holes in a shallow creek", "D) patching torn school bags"], "answer": "A) keeping the trunk safe from wind and cold", "why": "Tree bark is the rough outer skin that protects the trunk."}, {"cat": "Unit Check", "stem": "Muddy shoe prints beside the creek were clear _____ that someone walked by.", "choices": ["A) evidence", "B) bark", "C) patch", "D) train"], "answer": "A) evidence", "why": ""}, {"cat": "Unit Check", "stem": "The creek was _____ enough for the kids to see smooth stones on the bottom.", "choices": ["A) rough", "B) shallow", "C) tall", "D) heavy"], "answer": "B) shallow", "why": ""}, {"cat": "Unit Check", "stem": "Yellow park signs _____ walkers about wet rocks on the hill.", "choices": ["A) patch", "B) warn", "C) bark", "D) fold"], "answer": "B) warn", "why": ""}, {"cat": "Unit Check", "stem": "Always _____ your bag for water before you explore a long path.", "choices": ["A) check", "B) rescue", "C) rip", "D) forget"], "answer": "A) check", "why": ""}, {"cat": "Unit Check", "stem": "An orange flag or three whistle blows can work as an outdoor _____.", "choices": ["A) bark", "B) evidence", "C) signal", "D) stone"], "answer": "C) signal", "why": ""}, {"cat": "Unit Check", "stem": "Helpers _____ search dogs for weeks so they can _____ lost walkers.", "choices": ["A) train / rescue", "B) patch / warn", "C) explore / skip", "D) check / rip"], "answer": "A) train / rescue", "why": ""}, {"cat": "Apply", "stem": "Which things could be clear evidence for a nature club? (Choose 1–3 boxes)", "choices": ["A) shoe prints in soft mud", "B) dog paw marks beside a creek", "C) a dream from last night", "D) broken sticks under a pine tree"], "answer": "A, B, and D", "why": "Shoe prints, paw marks, and broken sticks are real clues you can see."}, {"cat": "Apply", "stem": "When would someone need to patch something? (Choose 1–3 boxes)", "choices": ["A) when a school bag has a small hole", "B) when a tent wall has a rip", "C) when reading a clean new book", "D) when a coat pocket is torn"], "answer": "A, B, and D", "why": "A hole in a bag, a ripped tent, and a torn pocket all need patching."}, {"cat": "Apply", "stem": "Which actions show a rescue helper getting ready? (Choose 1–3 boxes)", "choices": ["A) training a search dog every week", "B) checking bags for water and lights", "C) skipping yellow warning signs", "D) sending a clear whistle signal"], "answer": "A, B, and D", "why": "Training, checking bags, and clear signals keep everyone safe."}], "roster": [{"unit": 1, "title": "Pine Creek Trail Watch", "theme": "Trail & Field Safety", "genre": "Realistic Adventure", "cw_units": "CW 3A U1-8", "word_count": 10, "thumb_photo": "3a_v12_u1_hero", "preview_words": "explore, evidence, shallow, warn, signal, check, patch, bark, rescue, train"}, {"unit": 2, "title": "Harbor Weather Station", "theme": "Weather & Coastal Care", "genre": "Science Narrative", "cw_units": "CW 3A U9-16", "word_count": 10, "thumb_photo": "3a_v12_u2_thumb", "preview_words": "harbor, coast, forecast, shelter, current, drift, calm, surface, notice, measure"}, {"unit": 3, "title": "The Rooftop Solar Garden", "theme": "Community Ecology", "genre": "Informational Story", "cw_units": "CW 3A U17-24", "word_count": 10, "thumb_photo": "3a_v12_u3_thumb", "preview_words": "plant, shade, bloom, root, container, harvest, share, fresh, supply, care"}, {"unit": 4, "title": "Canyon Fossil Hunters", "theme": "Earth History & Clues", "genre": "Discovery Nonfiction", "cw_units": "CW 3A U25-32", "word_count": 10, "thumb_photo": "3a_v12_u4_thumb", "preview_words": "layer, print, bury, stone, brush, compare, shape, ancient, record, display"}, {"unit": 5, "title": "Night-Sky Observers", "theme": "Stars & Navigation", "genre": "Science & Folktale", "cw_units": "CW 3A U33-40", "word_count": 10, "thumb_photo": "3a_v12_u5_thumb", "preview_words": "shine, pattern, guide, direction, lens, bright, distance, spot, chart, wonder"}, {"unit": 6, "title": "Bridges Across the Valley", "theme": "Design & Engineering", "genre": "History & Craft", "cw_units": "CW 3A U41-48", "word_count": 10, "thumb_photo": "3a_v12_u6_thumb", "preview_words": "connect, support, weight, strong, span, cross, balance, build, test, safe"}]};
+    const DATA = {"code": "3A", "title": "Signal & Context", "color": "#0D9488", "stage_name": "Clear Turquoise Teal", "units": [{"unit": 1, "title": "Pine Creek Trail Watch", "theme": "Trail & Field Safety", "genre": "Realistic Adventure", "big_q": "How do careful walkers spot clues, warn others, and help each other on a park path?", "hero": "./hub_3a/photos/3a_v12_u1_hero.jpg", "words": [{"idx": 1, "w": "explore", "pron": "ik·SPLOR", "pos": "v.", "def": "to walk or travel through a place carefully to see what is there", "ex": "Our class will explore the quiet forest path with a paper map.", "pos2": "", "def2": "", "ex2": "", "kr": "탐험하다, 답사하다", "kr2": "", "syn": "search, look around", "ant": "skip, avoid", "colloc": "explore a path with a map", "photo": "./hub_3a/photos/3a_v12_explore.jpg", "photo2": "", "mp3": "./hub_3a/audio/u1_w01.mp3"}, {"idx": 2, "w": "evidence", "pron": "EV·ih·dens", "pos": "n.", "def": "clues, prints, or facts that show what really happened", "ex": "Muddy boot prints by the creek were clear evidence that someone walked past.", "pos2": "", "def2": "", "ex2": "", "kr": "증거, 단서", "kr2": "", "syn": "proof, clues", "ant": "guess", "colloc": "clear evidence of", "photo": "./hub_3a/photos/3a_v12_evidence.jpg", "photo2": "", "mp3": "./hub_3a/audio/u1_w02.mp3"}, {"idx": 3, "w": "shallow", "pron": "SHAL·oh", "pos": "adj.", "def": "not deep; having only a short space from top to bottom", "ex": "The clear stream is shallow enough to see smooth stones on the bottom.", "pos2": "", "def2": "", "ex2": "", "kr": "얕은", "kr2": "", "syn": "low, not deep", "ant": "deep", "colloc": "shallow stream water", "photo": "./hub_3a/photos/3a_v12_shallow.jpg", "photo2": "", "mp3": "./hub_3a/audio/u1_w03.mp3"}, {"idx": 4, "w": "warn", "pron": "WORN", "pos": "v.", "def": "to tell someone early about a danger or problem ahead", "ex": "Bright yellow signs warn walkers about wet rocks on the hill.", "pos2": "", "def2": "", "ex2": "", "kr": "경고하다, 주의를 주다", "kr2": "", "syn": "alert, caution", "ant": "ignore", "colloc": "warn walkers about danger", "photo": "./hub_3a/photos/3a_v12_warn.jpg", "photo2": "", "mp3": "./hub_3a/audio/u1_w04.mp3"}, {"idx": 5, "w": "signal", "pron": "SIG·nul", "pos": "n.", "def": "a sound, light, or flag that sends a clear message", "ex": "Three whistle blows are a clear outdoor signal for help.", "pos2": "v.", "def2": "to send a message with a sound, light, flag, or hand wave", "ex2": "The guide raised an orange flag to signal to the team to stop.", "kr": "신호", "kr2": "신호를 보내다", "syn": "sign, alert", "ant": "", "colloc": "signal to the team / signal for help", "photo": "./hub_3a/photos/3a_v12_signal_1.jpg", "photo2": "./hub_3a/photos/3a_v12_signal_2.jpg", "mp3": "./hub_3a/audio/u1_w05.mp3"}, {"idx": 6, "w": "check", "pron": "CHEK", "pos": "v.", "def": "to look over something carefully to make sure it is safe or ready", "ex": "Always check your bag for water and a light before a walk.", "pos2": "n.", "def2": "a mark (✓) on a list showing an item is done, or a careful look", "ex2": "Put a neat green check beside each job on your checklist.", "kr": "확인하다, 점검하다", "kr2": "체크 표시(✓), 점검", "syn": "inspect, test", "ant": "skip, miss", "colloc": "check a bag for / put a check on a list", "photo": "./hub_3a/photos/3a_v12_check_1.jpg", "photo2": "./hub_3a/photos/3a_v12_check_2.jpg", "mp3": "./hub_3a/audio/u1_w06.mp3"}, {"idx": 7, "w": "patch", "pron": "PACH", "pos": "n.", "def": "a small spot of ground or plants, or cloth sewn over a hole", "ex": "White flowers grew in a sunny patch beside the green path.", "pos2": "v.", "def2": "to fix or cover a hole or rip", "ex2": "Dad helped Minho patch the hole in his bag with strong cloth.", "kr": "작은 땅(밭), 헝겊 조각", "kr2": "기우다, 덧대어 고치다", "syn": "spot, mend", "ant": "tear, rip", "colloc": "patch a hole with cloth", "photo": "./hub_3a/photos/3a_v12_patch_1.jpg", "photo2": "./hub_3a/photos/3a_v12_patch_2.jpg", "mp3": "./hub_3a/audio/u1_w07.mp3"}, {"idx": 8, "w": "bark", "pron": "BAHRK", "pos": "v.", "def": "to make a short, loud calling sound like a dog", "ex": "The friendly dog began to bark at the loud truck outside.", "pos2": "n.", "def2": "the rough brown outer skin covering a tree trunk", "ex2": "Thick brown bark keeps the tall pine tree safe in winter.", "kr": "(개가) 짖다", "kr2": "나무껍질", "syn": "yelp, tree skin", "ant": "whisper", "colloc": "bark at a noise / rough tree bark", "photo": "./hub_3a/photos/3a_v12_bark_1.jpg", "photo2": "./hub_3a/photos/3a_v12_bark_2.jpg", "mp3": "./hub_3a/audio/u1_w08.mp3"}, {"idx": 9, "w": "rescue", "pron": "RES·kyoo", "pos": "v.", "def": "to save a person or animal from danger or trouble", "ex": "Helpers came with a ladder to rescue the kitten from the tall tree.", "pos2": "n.", "def2": "the act of saving someone from danger", "ex2": "The boat crew used an orange life ring during the water rescue.", "kr": "구조하다, 구하다", "kr2": "구조, 구출", "syn": "save, help", "ant": "leave, harm", "colloc": "rescue someone from danger", "photo": "./hub_3a/photos/3a_v12_rescue_1.jpg", "photo2": "./hub_3a/photos/3a_v12_rescue_2.jpg", "mp3": "./hub_3a/audio/u1_w09.mp3"}, {"idx": 10, "w": "train", "pron": "TRAYN", "pos": "v.", "def": "to teach or practice skills so a person or animal is ready", "ex": "Helpers train search dogs for park rescues every week.", "pos2": "n.", "def2": "connected rail cars that carry people along steel tracks", "ex2": "Our morning train rode along the tracks past green hills.", "kr": "훈련하다, 가르치다", "kr2": "기차, 열차", "syn": "coach, teach", "ant": "forget", "colloc": "train a dog for / ride a train", "photo": "./hub_3a/photos/3a_v12_train_1.jpg", "photo2": "./hub_3a/photos/3a_v12_train_2.jpg", "mp3": "./hub_3a/audio/u1_w10.mp3"}], "passage_title": "The Pine Creek Signal", "paras": ["On Saturday morning, a blue train stopped near Pine Park. Jisoo and Minho stepped off with their teacher, Mr. Park, and his smart dog, Bori. Today the class would explore the forest path and learn how to stay safe outdoors.", "Before walking across a small wood bridge, Mr. Park held up his paper list. \"Always check your bag for water, a map, and a light before we walk,\" he told the class. Right by the start of the path, he pointed to a bright yellow sign. It stood there to warn walkers about wet rocks on the hill.", "Soon the path went down to a clean, shallow creek. Smooth gray stones sat under the clear water. Near a sunny patch of white flowers, Minho stopped fast. \"Look at the soft mud by that pine tree!\" he called. \"Those fresh shoe prints are clear evidence that someone left the safe path.\"", "Mr. Park looked closely at the rough brown tree bark and broken grass. \"Good eyes!\" he said. \"Helpers train Bori for days like this.\" He tapped Bori's vest, and the fast dog ran up the green hill, smelling around every big rock.", "Ten minutes later, Bori stopped by a tall rock wall and let out two loud barks. Sitting on a flat rock was a tired man holding his sore leg. He had tried to patch a tear in his pant leg with cloth tape. \"I heard your dog bark at the rocks and blew my whistle to signal for help!\" the man called.", "Mr. Park called the park team so they could come for a safe rescue. While they waited, Jisoo helped check on the man and shared her clean water. Watching the smooth rescue showed both kids why clear signs, good habits, and loud signals keep everyone safe."], "helpers": [["wood bridge", "a small bridge made of wood for walking over water"], ["shoe prints", "foot marks left in soft mud where someone walked"], ["cloth tape", "strong tape used to cover or fix a rip"], ["park team", "helpers who keep visitors safe in a park"]], "quiz": [{"stem": "Muddy shoe prints beside the creek were clear _____ that someone walked by.", "choices": ["A) train", "B) bark", "C) patch", "D) evidence"], "answer": "D) evidence"}, {"stem": "The creek was _____ enough for the kids to see smooth stones on the bottom.", "choices": ["A) rough", "B) shallow", "C) tall", "D) heavy"], "answer": "B) shallow"}, {"stem": "Yellow park signs _____ walkers about wet rocks on the hill.", "choices": ["A) patch", "B) bark", "C) warn", "D) fold"], "answer": "C) warn"}, {"stem": "Always _____ your bag for water before you explore a long path.", "choices": ["A) check", "B) rescue", "C) rip", "D) forget"], "answer": "A) check"}, {"stem": "An orange flag or three whistle blows can work as an outdoor _____.", "choices": ["A) bark", "B) evidence", "C) stone", "D) signal"], "answer": "D) signal"}, {"stem": "Helpers _____ search dogs for weeks so they can _____ lost walkers.", "choices": ["A) patch / warn", "B) train / rescue", "C) explore / skip", "D) check / rip"], "answer": "B) train / rescue"}], "story_mp3": "./hub_3a/audio/u1_story_100x.mp3", "video_mp4": "./hub_3a/video/u1_opener.mp4"}, {"unit": 2, "title": "Stream & Compass Explorers", "theme": "Waterways & Field Tools", "genre": "Science Narrative", "big_q": "How do young explorers notice small clues and guide each other safely along a cold mountain stream?", "hero": "./hub_3a/photos/3a_v12_u2_hero.jpg", "words": [{"idx": 1, "w": "collect", "pron": "kuh·LEKT", "pos": "v.", "def": "to gather items together into one neat group or set", "ex": "Jiwon likes to collect smooth shells along the wet sand.", "pos2": "", "def2": "", "ex2": "", "kr": "모으다, 수집하다", "kr2": "", "syn": "gather, pick up", "ant": "scatter, drop", "colloc": "collect shells along the sand", "photo": "./hub_3a/photos/3a_v12_collect.jpg", "photo2": "", "mp3": ""}, {"idx": 2, "w": "flat", "pron": "FLAT", "pos": "adj.", "def": "smooth and level, with no high bumps or steep hills", "ex": "We placed our lunch cups on a flat gray stone beside the creek.", "pos2": "n.", "def2": "a tire with no air inside, or a low level stretch of land", "ex2": "Minho's bike got a flat on the gravel road before lunch.", "kr": "납작한, 평평한", "kr2": "바람 빠진 타이어, 평지", "syn": "level, even", "ant": "bumpy, steep", "colloc": "a flat stone / get a flat", "photo": "./hub_3a/photos/3a_v12_flat_1.jpg", "photo2": "./hub_3a/photos/3a_v12_flat_2.jpg", "mp3": ""}, {"idx": 3, "w": "wave", "pron": "WAYV", "pos": "n.", "def": "a moving curl or swell of water across a sea, lake, or river", "ex": "A bright blue wave rolled onto the sandy beach at noon.", "pos2": "v.", "def2": "to move your hand or a flag back and forth to greet or signal", "ex2": "The boat guide stood up to wave to our class on the dock.", "kr": "파도, 물결", "kr2": "손을 흔들다", "syn": "swell, signal", "ant": "", "colloc": "an ocean wave / wave to friends", "photo": "./hub_3a/photos/3a_v12_wave_1.jpg", "photo2": "./hub_3a/photos/3a_v12_wave_2.jpg", "mp3": ""}, {"idx": 4, "w": "block", "pron": "BLOK", "pos": "v.", "def": "to stand or fall in the way so people or water cannot pass", "ex": "A fallen pine log began to block the mud path near the hill.", "pos2": "n.", "def2": "a solid square piece of wood or stone, or one city street row", "ex2": "The kids stacked bright wood blocks into a tall tower.", "kr": "막다, 가로막다", "kr2": "블록, 나무토막", "syn": "stop, bar", "ant": "open, clear", "colloc": "block the path / wood blocks", "photo": "./hub_3a/photos/3a_v12_block_1.jpg", "photo2": "./hub_3a/photos/3a_v12_block_2.jpg", "mp3": ""}, {"idx": 5, "w": "compass", "pron": "KUM·pus", "pos": "n.", "def": "a small tool with a moving needle that always points north", "ex": "Hold the brass compass flat in your hand to find north.", "pos2": "", "def2": "", "ex2": "", "kr": "나침반", "kr2": "", "syn": "direction finder", "ant": "", "colloc": "hold a compass flat", "photo": "./hub_3a/photos/3a_v12_compass.jpg", "photo2": "", "mp3": ""}, {"idx": 6, "w": "guide", "pron": "GYD", "pos": "v.", "def": "to lead or show people the safe, right way through a place", "ex": "Ms. Han will guide our science group across the rock creek.", "pos2": "n.", "def2": "a trained leader or a helpful book that shows the way", "ex2": "Our nature guide pointed out tiny green frogs near the pond.", "kr": "안내하다, 이끌다", "kr2": "안내인, 안내서", "syn": "lead, direct", "ant": "mislead", "colloc": "guide a group across / field guide", "photo": "./hub_3a/photos/3a_v12_guide_1.jpg", "photo2": "./hub_3a/photos/3a_v12_guide_2.jpg", "mp3": ""}, {"idx": 7, "w": "stream", "pron": "STREEM", "pos": "n.", "def": "a narrow, moving ribbon of clear water smaller than a river", "ex": "Cold snow water rushes down the rocky mountain stream.", "pos2": "v.", "def2": "to flow or shine steadily in one smooth line", "ex2": "Warm gold sunlight began to stream through the tall pine trees.", "kr": "개울, 시내", "kr2": "줄지어 흐르다, 비치다", "syn": "creek, flow", "ant": "", "colloc": "a mountain stream / stream through trees", "photo": "./hub_3a/photos/3a_v12_stream_1.jpg", "photo2": "./hub_3a/photos/3a_v12_stream_2.jpg", "mp3": ""}, {"idx": 8, "w": "notice", "pron": "NOH·tis", "pos": "v.", "def": "to see, hear, or pay close attention to something", "ex": "Did you notice the tiny green bug on that oak leaf?", "pos2": "n.", "def2": "a printed sign or note giving news or rules to readers", "ex2": "A bright park notice on the board told walkers about cold wind.", "kr": "알아차리다", "kr2": "공지, 안내문", "syn": "spot, see", "ant": "ignore, miss", "colloc": "notice a small clue / park notice", "photo": "./hub_3a/photos/3a_v12_notice_1.jpg", "photo2": "./hub_3a/photos/3a_v12_notice_2.jpg", "mp3": ""}, {"idx": 9, "w": "sharp", "pron": "SHAHRP", "pos": "adj.", "def": "having a fine point or thin edge that cuts, or quick to see", "ex": "Keep sharp pencil points inside your hard school case.", "pos2": "", "def2": "", "ex2": "", "kr": "날카로운, 뾰족한", "kr2": "", "syn": "pointed, keen", "ant": "dull, blunt", "colloc": "sharp pencil point / sharp eyes", "photo": "./hub_3a/photos/3a_v12_sharp.jpg", "photo2": "", "mp3": ""}, {"idx": 10, "w": "freeze", "pron": "FREEZ", "pos": "v.", "def": "to turn from liquid water into hard solid ice in cold air", "ex": "Shallow puddles freeze into clear ice on cold winter nights.", "pos2": "n.", "def2": "a stretch of icy cold weather when water turns solid", "ex2": "Gardeners cover young plants before a hard winter freeze.", "kr": "얼다, 얼리다", "kr2": "혹한, 결빙", "syn": "chill, ice over", "ant": "melt, thaw", "colloc": "freeze into ice / a winter freeze", "photo": "./hub_3a/photos/3a_v12_freeze_1.jpg", "photo2": "./hub_3a/photos/3a_v12_freeze_2.jpg", "mp3": ""}], "passage_title": "Following the Cold Stream", "paras": ["Early on a crisp autumn morning, Yuna and Junho joined Ms. Han's science walk beside Clear Creek. Warm gold light began to stream through tall pine trees. At the trailhead, everyone stopped to read a bright yellow notice on the wooden board. It warned walkers that cold mountain air might freeze shallow water overnight.", "Ms. Han held a brass compass flat in her hand to check north. \"A good guide checks both the map and the land,\" she said. As the class followed the rocky stream, Junho used sharp eyes to notice thin ice along the edge of flat gray stones.", "Near a bend, a heavy pine log lay across the narrow mud path. \"That fallen trunk will block our cart!\" Yuna called out. Together, the students worked safely around the log while staying far away from sharp broken rock edges.", "Below the wood bridge, the clear stream opened into a wide shallow pool. Small water swirls looked almost like tiny waves in a lake. Ms. Han asked each student to collect three smooth pebbles and check the water with a hand thermometer.", "\"Wait! Look across the creek,\" Junho said. On the far side, a hiker with a map stood waving his red scarf. Ms. Han stepped onto a flat dry rock and began to wave back with her orange flag so the hiker knew they saw him.", "Ms. Han checked her compass once more and led the class across the sturdy wood bridge to guide the tired hiker back to the main road. By noon, no freeze had touched the bright sun on the road, and every explorer carried neat field notes home."], "helpers": [["trailhead", "the starting point where a forest walking path begins"], ["hand thermometer", "a small tool held in the hand to check how cold water is"], ["sturdy bridge", "a strong wood bridge safe for walkers to cross"], ["field notes", "short notes written outdoors about what you saw"]], "quiz": [{"stem": "Hold your brass _____ flat so the needle can point straight north.", "choices": ["A) compass", "B) wave", "C) block", "D) freeze"], "answer": "A) compass"}, {"stem": "A fallen oak trunk lay across the trail to _____ our small cart.", "choices": ["A) collect", "B) notice", "C) freeze", "D) block"], "answer": "D) block"}, {"stem": "Keep _____ pencil tips inside a case so they do not poke your bag.", "choices": ["A) flat", "B) shallow", "C) sharp", "D) warm"], "answer": "C) sharp"}, {"stem": "Jiwon likes to _____ smooth white shells along the sandy shore.", "choices": ["A) freeze", "B) collect", "C) guide", "D) block"], "answer": "B) collect"}, {"stem": "Cold mountain air will _____ shallow puddles into hard ice by dawn.", "choices": ["A) freeze", "B) wave", "C) stream", "D) collect"], "answer": "A) freeze"}, {"stem": "Did you _____ the bright park _____ posted beside the wood bridge?", "choices": ["A) block / wave", "B) flat / sharp", "C) notice / notice", "D) freeze / compass"], "answer": "C) notice / notice"}], "story_mp3": "", "video_mp4": ""}, {"unit": 3, "title": "Reef & Root Discovery", "theme": "Living Systems & Patterns", "genre": "Informational Story", "big_q": "How do roots, branches, and reef layers combine to shelter living things in repeating patterns?", "hero": "./hub_3a/photos/3a_v12_u3_hero.jpg", "words": [{"idx": 1, "w": "search", "pron": "SURCH", "pos": "v.", "def": "to look carefully through a place to find something hidden or lost", "ex": "Children search through shallow tide pools for bright shells.", "pos2": "n.", "def2": "a careful hunt or look to find someone or something", "ex2": "Our morning search for the lost whistle ended near the oak tree.", "kr": "수색하다, 찾다", "kr2": "수색, 탐색", "syn": "hunt, seek", "ant": "ignore, skip", "colloc": "search through pools / morning search", "photo": "./hub_3a/photos/3a_v12_search_1.jpg", "photo2": "./hub_3a/photos/3a_v12_search_2.jpg", "mp3": ""}, {"idx": 2, "w": "dive", "pron": "DYV", "pos": "v.", "def": "to swim or plunge headfirst down under the water", "ex": "Sea birds dive into clear blue water to catch small fish.", "pos2": "n.", "def2": "a quick headfirst jump or plunge down into water", "ex2": "The swimmer made a clean dive off the high pool board.", "kr": "잠수하다, 뛰어들다", "kr2": "다이빙, 잠수", "syn": "plunge, swim down", "ant": "rise, float", "colloc": "dive into clear water / clean dive", "photo": "./hub_3a/photos/3a_v12_dive_1.jpg", "photo2": "./hub_3a/photos/3a_v12_dive_2.jpg", "mp3": ""}, {"idx": 3, "w": "root", "pron": "ROOT", "pos": "n.", "def": "the underground part of a plant that holds it firm and drinks water", "ex": "Thick oak roots spread under mossy forest soil for water.", "pos2": "v.", "def2": "to grow new roots and settle firmly into soil or sand", "ex2": "Young green cuttings root quickly in damp, warm garden soil.", "kr": "뿌리", "kr2": "뿌리를 내리다", "syn": "base, anchor", "ant": "", "colloc": "deep tree roots / root in damp soil", "photo": "./hub_3a/photos/3a_v12_root_1.jpg", "photo2": "./hub_3a/photos/3a_v12_root_2.jpg", "mp3": ""}, {"idx": 4, "w": "branch", "pron": "BRANCH", "pos": "n.", "def": "a woody arm growing out from the main trunk of a tree", "ex": "A small songbird rested on a leafy oak branch above us.", "pos2": "v.", "def2": "to split or spread outward into smaller paths or parts", "ex2": "Two narrow dirt paths branch off from the main forest trail.", "kr": "나뭇가지", "kr2": "갈라지다, 뻗어 나가다", "syn": "limb, fork", "ant": "", "colloc": "leafy oak branch / branch off from", "photo": "./hub_3a/photos/3a_v12_branch_1.jpg", "photo2": "./hub_3a/photos/3a_v12_branch_2.jpg", "mp3": ""}, {"idx": 5, "w": "combine", "pron": "kum·BYN", "pos": "v.", "def": "to join or mix two or more separate things into one whole", "ex": "Combine yellow and blue paint on a tray to make bright green.", "pos2": "", "def2": "", "ex2": "", "kr": "합치다, 결합하다", "kr2": "", "syn": "mix, join", "ant": "divide, separate", "colloc": "combine colors on a tray", "photo": "./hub_3a/photos/3a_v12_combine.jpg", "photo2": "", "mp3": ""}, {"idx": 6, "w": "pattern", "pron": "PAT·urn", "pos": "n.", "def": "shapes, colors, or marks arranged in a repeating design", "ex": "A sea shell shows a neat spiral pattern across its back.", "pos2": "v.", "def2": "to design or arrange something by copying a set model", "ex2": "Artists pattern colorful tile floors with stars and bright leaves.", "kr": "무늬, 패턴", "kr2": "본떠 만들다", "syn": "design, order", "ant": "", "colloc": "spiral shell pattern / pattern after nature", "photo": "./hub_3a/photos/3a_v12_pattern_1.jpg", "photo2": "./hub_3a/photos/3a_v12_pattern_2.jpg", "mp3": ""}, {"idx": 7, "w": "smooth", "pron": "SMOOTH", "pos": "adj.", "def": "even and soft to touch, with no rough bumps or sharp edges", "ex": "Moving water wears rough stones into smooth round pebbles.", "pos2": "v.", "def2": "to press or rub a surface until bumps and lines disappear", "ex2": "A potter uses wet hands to smooth clay around the bowl rim.", "kr": "매끈한, 부드러운", "kr2": "매끈하게 하다", "syn": "even, sleek", "ant": "rough, bumpy", "colloc": "smooth river pebbles / smooth out clay", "photo": "./hub_3a/photos/3a_v12_smooth_1.jpg", "photo2": "./hub_3a/photos/3a_v12_smooth_2.jpg", "mp3": ""}, {"idx": 8, "w": "crack", "pron": "KRAK", "pos": "n.", "def": "a narrow split or broken line inside mud, stone, or glass", "ex": "Dry summer clay shows many thin cracks across the ground.", "pos2": "v.", "def2": "to break open partially without falling all the way apart", "ex2": "Use a nut tool to crack a walnut shell on the wood board.", "kr": "갈라진 틈, 금", "kr2": "금 가다, 깨뜨리다", "syn": "split, break", "ant": "mend, seal", "colloc": "a thin crack in clay / crack open a nut", "photo": "./hub_3a/photos/3a_v12_crack_1.jpg", "photo2": "./hub_3a/photos/3a_v12_crack_2.jpg", "mp3": ""}, {"idx": 9, "w": "empty", "pron": "EMP·tee", "pos": "adj.", "def": "holding nothing inside; having zero objects or liquid", "ex": "Set the clean, empty glass jar beside the sunny window.", "pos2": "v.", "def2": "to pour or take everything out of a container or space", "ex2": "Please empty muddy water from the bucket onto the grass.", "kr": "빈, 비어 있는", "kr2": "비우다", "syn": "blank, clear", "ant": "full, fill", "colloc": "an empty jar / empty water from", "photo": "./hub_3a/photos/3a_v12_empty_1.jpg", "photo2": "./hub_3a/photos/3a_v12_empty_2.jpg", "mp3": ""}, {"idx": 10, "w": "layer", "pron": "LAY·ur", "pos": "n.", "def": "one flat sheet or level sitting on top of or under another", "ex": "Red and tan rock layers tell a long story on the canyon wall.", "pos2": "v.", "def2": "to place sheets, stones, or foods neatly one over another", "ex2": "We can layer flat river stones into a neat garden tower.", "kr": "층, 겹", "kr2": "겹쳐 쌓다", "syn": "coat, sheet", "ant": "", "colloc": "rock layers / layer stones neatly", "photo": "./hub_3a/photos/3a_v12_layer_1.jpg", "photo2": "./hub_3a/photos/3a_v12_layer_2.jpg", "mp3": ""}], "passage_title": "From Tree Roots to Coral Reefs", "paras": ["On a sunny morning, Taeho and Sumin visited a warm sea park with their science guide, Mr. Lee. Near the shore, tall mangrove trees stood right in shallow salt water. Their thick brown roots twisted down like wooden legs into the sand, while bright green branches spread wide overhead.", "\"Look at how those tree roots and branches work together,\" Mr. Lee said. \"Underwater roots trap soft mud so clean water reaches the coral reef out there.\" Sumin bent down on a flat rock to search through a clear tide pool. She held an empty glass jar to inspect tiny crabs without hurting them.", "Inside the pool, water had worn rough stones into smooth gray pebbles. On one dry stone near the edge, Sumin spotted a thin crack where a tiny green plant had begun to root.", "Next, the class watched trained swimmers dive gently down near the bright reef. Through clear water, Taeho saw how coral animals build hard homes layer by layer over hundreds of years. Each stony layer creates small hiding spots for orange and blue fish.", "\"Every reef has a smart pattern,\" Mr. Lee explained. \"Tiny fish hide among coral branches, bigger fish swim past to search for food, and calm mangrove roots block rough waves from hitting the reef.\"", "Back on the sand, Taeho drew a neat notebook sketch showing how roots, reefs, and fish combine into one living team. Before leaving, Sumin emptied her clear jar gently back into the pool, leaving every smooth stone and shell right where it belonged."], "helpers": [["mangrove trees", "special shore trees whose long roots grow right in salt water"], ["coral reef", "a colorful underwater wall built by tiny sea animals"], ["tide pool", "a shallow pool of sea water left among rocks at low tide"], ["living team", "plants and animals that help one another stay healthy"]], "quiz": [{"stem": "Waves rub rough stones over time until they feel _____.", "choices": ["A) empty", "B) smooth", "C) sharp", "D) cracked"], "answer": "B) smooth"}, {"stem": "Please _____ the blue and yellow paints in one cup to make green.", "choices": ["A) divide", "B) empty", "C) crack", "D) combine"], "answer": "D) combine"}, {"stem": "Two narrow trails _____ off from the main forest road near the pine.", "choices": ["A) layer", "B) dive", "C) branch", "D) smooth"], "answer": "C) branch"}, {"stem": "Dry mud showed a thin _____ across the bottom of the empty pond.", "choices": ["A) crack", "B) pattern", "C) branch", "D) dive"], "answer": "A) crack"}, {"stem": "Underground tree _____ drink rainwater and anchor the trunk steady.", "choices": ["A) layers", "B) dives", "C) patterns", "D) roots"], "answer": "D) roots"}, {"stem": "Swimmers _____ under clear waves to _____ for colorful shells.", "choices": ["A) empty / crack", "B) dive / search", "C) root / layer", "D) smooth / branch"], "answer": "B) dive / search"}], "story_mp3": "", "video_mp4": ""}, {"unit": 4, "title": "Workshop & Earth Helpers", "theme": "Fixing, Reducing & Protecting", "genre": "Discovery Nonfiction", "big_q": "How do clever makers repair broken tools, reduce waste, and protect green places near home?", "hero": "./hub_3a/photos/3a_v12_u4_hero.jpg", "words": [{"idx": 1, "w": "reduce", "pron": "rih·DOOS", "pos": "v.", "def": "to make something smaller in number, size, weight, or waste", "ex": "Cloth lunch bags help reduce plastic trash at our school.", "pos2": "", "def2": "", "ex2": "", "kr": "줄이다, 감소시키다", "kr2": "", "syn": "cut down, lower", "ant": "increase, grow", "colloc": "reduce trash at school", "photo": "./hub_3a/photos/3a_v12_reduce.jpg", "photo2": "", "mp3": ""}, {"idx": 2, "w": "spot", "pron": "SPOT", "pos": "n.", "def": "a small round mark on something, or one exact place", "ex": "A bright red ladybug had seven black spots on its back.", "pos2": "v.", "def2": "to notice or catch sight of someone or something with your eyes", "ex2": "Doyun used binoculars to spot a blue bird in the oak tree.", "kr": "점, 장소", "kr2": "발견하다, 알아보다", "syn": "mark, notice", "ant": "miss", "colloc": "seven black spots / spot in a tree", "photo": "./hub_3a/photos/3a_v12_spot_1.jpg", "photo2": "./hub_3a/photos/3a_v12_spot_2.jpg", "mp3": ""}, {"idx": 3, "w": "trim", "pron": "TRIM", "pos": "v.", "def": "to cut away small extra edges or dry stems to make things neat", "ex": "Gardeners trim dry stems from green bushes with clean shears.", "pos2": "adj.", "def2": "neat, tidy, and well kept with zero messy edges", "ex2": "A trim green hedge lined both sides of the brick park walk.", "kr": "다듬다, 손질하다", "kr2": "깔끔한, 단정한", "syn": "clip, neat", "ant": "messy, overgrown", "colloc": "trim dry stems / a trim hedge", "photo": "./hub_3a/photos/3a_v12_trim_1.jpg", "photo2": "./hub_3a/photos/3a_v12_trim_2.jpg", "mp3": ""}, {"idx": 4, "w": "bend", "pron": "BEND", "pos": "v.", "def": "to curve or fold something smooth instead of keeping it straight", "ex": "Strong wind made the green bamboo stalks bend over the garden path.", "pos2": "n.", "def2": "a smooth curve or turn in a road, pipe, or river", "ex2": "Slow down your bike before the sharp bend in the valley road.", "kr": "구부리다, 휘다", "kr2": "굽이, 모퉁이", "syn": "curve, turn", "ant": "straighten", "colloc": "bend toward the ground / river bend", "photo": "./hub_3a/photos/3a_v12_bend_1.jpg", "photo2": "./hub_3a/photos/3a_v12_bend_2.jpg", "mp3": ""}, {"idx": 5, "w": "trap", "pron": "TRAP", "pos": "v.", "def": "to catch and hold air, heat, water, or animals inside a space", "ex": "Clear glass roofs trap warm sunlight in the plant house.", "pos2": "n.", "def2": "a box, net, or tool built to catch and hold something", "ex2": "Fishers lifted wooden crab traps from the harbor water.", "kr": "가두다, 잡다", "kr2": "덫, 통발", "syn": "catch, hold", "ant": "free, release", "colloc": "trap warm sunlight / crab trap", "photo": "./hub_3a/photos/3a_v12_trap_1.jpg", "photo2": "./hub_3a/photos/3a_v12_trap_2.jpg", "mp3": ""}, {"idx": 6, "w": "return", "pron": "rih·TURN", "pos": "v.", "def": "to come back to a place, or to give back something borrowed", "ex": "Always return borrowed picture books to the library shelf.", "pos2": "n.", "def2": "the act of coming back home or bringing something back", "ex2": "Townsfolk cheered the fishing boats' safe return at sunset.", "kr": "돌아오다, 반납하다", "kr2": "귀환, 반납", "syn": "come back, give back", "ant": "leave, keep", "colloc": "return books to / safe return", "photo": "./hub_3a/photos/3a_v12_return_1.jpg", "photo2": "./hub_3a/photos/3a_v12_return_2.jpg", "mp3": ""}, {"idx": 7, "w": "locate", "pron": "LOH·kayt", "pos": "v.", "def": "to find the exact spot where a person, place, or object is", "ex": "Use a paper map and compass to locate the red shelter.", "pos2": "", "def2": "", "ex2": "", "kr": "위치를 찾다, 찾아내다", "kr2": "", "syn": "find, pinpoint", "ant": "lose, miss", "colloc": "locate on a map", "photo": "./hub_3a/photos/3a_v12_locate.jpg", "photo2": "", "mp3": ""}, {"idx": 8, "w": "repair", "pron": "rih·PAIR", "pos": "v.", "def": "to fix something broken, bent, or torn so it works well again", "ex": "Eunji helped repair her bike chain with a small steel wrench.", "pos2": "n.", "def2": "the work or job of fixing something damaged", "ex2": "The old leather shoe needed a neat stitch repair on the heel.", "kr": "수리하다, 고치다", "kr2": "수리, 보수", "syn": "fix, mend", "ant": "break, damage", "colloc": "repair with a wrench / shoe repair", "photo": "./hub_3a/photos/3a_v12_repair_1.jpg", "photo2": "./hub_3a/photos/3a_v12_repair_2.jpg", "mp3": ""}, {"idx": 9, "w": "melt", "pron": "MELT", "pos": "v.", "def": "to change slowly from a hard solid into liquid when warmed", "ex": "Clear ice cubes melt into cool water inside a sunny glass.", "pos2": "", "def2": "", "ex2": "", "kr": "녹다, 녹이다", "kr2": "", "syn": "thaw, soften", "ant": "freeze", "colloc": "melt into water", "photo": "./hub_3a/photos/3a_v12_melt.jpg", "photo2": "", "mp3": ""}, {"idx": 10, "w": "protect", "pron": "pruh·TEKT", "pos": "v.", "def": "to guard or shield someone or something from harm or damage", "ex": "Always wear a hard helmet to protect your head on a bike.", "pos2": "", "def2": "", "ex2": "", "kr": "보호하다, 지키다", "kr2": "", "syn": "guard, shield", "ant": "harm, hurt", "colloc": "protect your head on a bike", "photo": "./hub_3a/photos/3a_v12_protect.jpg", "photo2": "", "mp3": ""}], "passage_title": "The Saturday Fix-It Shop", "paras": ["Every Saturday morning, Doyun and Eunji helped Mr. Cho at the Neighborhood Fix-It Shop. A trim green hedge framed the brick doorway, and bright bins stood inside to sort metal, cloth, and wood. The shop had one simple goal: repair broken things so families could reduce trash.", "First, Mr. Cho showed the kids how to locate small problems quickly. Eunji dipped a leaky bike tube into a bowl of water until she could spot tiny air bubbles rising from a pinhole. Right beside her, Doyun checked a bent basket wire.", "\"See how steel bends without snapping?\" Mr. Cho said as he helped Doyun straighten the frame. Then they put on work gloves to protect their hands before using clean shears to trim loose tape off the handle.", "Next, a neighbor walked in carrying a torn garden hose and a warm wax candle that had begun to melt in the sun. \"Can we save both?\" she asked. Eunji patched the small hole in the hose so water would not leak, while Doyun placed the soft wax in cool shade until it grew firm again.", "Outside the shop, a glass cold-frame box sat over young lettuce plants. Its clear top was built to trap warm sunlight during chilly mornings while keeping cold wind out.", "By noon, six families came back to pick up their fixed bikes, chairs, and bags. Mr. Cho smiled at their happy return. Repairing one old wheel or coat each week kept piles of junk out of town dumps and helped protect clean streams nearby."], "helpers": [["fix-it shop", "a friendly workshop where neighbors bring broken items to be fixed"], ["air bubbles", "tiny round bubbles showing where air leaks out under water"], ["cold-frame box", "a low glass-topped box that holds warmth over young garden plants"], ["town dumps", "large outdoor places where city trash is piled"]], "quiz": [{"stem": "Always wear a sturdy helmet to _____ your head on bike trails.", "choices": ["A) melt", "B) bend", "C) protect", "D) trap"], "answer": "C) protect"}, {"stem": "Cloth shopping bags help _____ plastic waste at the store.", "choices": ["A) reduce", "B) locate", "C) melt", "D) spot"], "answer": "A) reduce"}, {"stem": "Warm spring sunlight will _____ snow piles into clear creek water.", "choices": ["A) trim", "B) repair", "C) return", "D) melt"], "answer": "D) melt"}, {"stem": "Use a compass and map to _____ the camp shelter in the valley.", "choices": ["A) melt", "B) locate", "C) bend", "D) trim"], "answer": "B) locate"}, {"stem": "Please _____ borrowed books to the shelf before Friday afternoon.", "choices": ["A) trap", "B) reduce", "C) return", "D) spot"], "answer": "C) return"}, {"stem": "Once we _____ a broken wheel, we use a wrench to _____ it.", "choices": ["A) spot / repair", "B) melt / trim", "C) trap / bend", "D) reduce / return"], "answer": "A) spot / repair"}], "story_mp3": "", "video_mp4": ""}, {"unit": 5, "title": "Coast & Sprout Science", "theme": "Plants, Water & Survival", "genre": "Science & Folktale", "big_q": "How do curious learners describe how seeds sprout, absorb water, and survive rough weather along the coast?", "hero": "./hub_3a/photos/3a_v12_u5_hero.jpg", "words": [{"idx": 1, "w": "spread", "pron": "SPRED", "pos": "v.", "def": "to open out wide across a space, or smooth something over a surface", "ex": "Wide oak branches spread across the sunny green park lawn.", "pos2": "n.", "def2": "soft food smoothed on bread, or a wide open stretch", "ex2": "Seojun put sweet strawberry spread onto warm morning toast.", "kr": "펼치다, 펴 바르다", "kr2": "발라 먹는 식품, 넓이", "syn": "stretch out, scatter", "ant": "fold, gather", "colloc": "spread across the lawn / fruit spread", "photo": "./hub_3a/photos/3a_v12_spread_1.jpg", "photo2": "./hub_3a/photos/3a_v12_spread_2.jpg", "mp3": ""}, {"idx": 2, "w": "sprout", "pron": "SPROWT", "pos": "v.", "def": "to begin growing tiny green shoots and leaves out of a seed", "ex": "Warm rain helps bean seeds sprout out of dark garden soil.", "pos2": "n.", "def2": "a tiny, fresh new green shoot growing from a seed or stem", "ex2": "Crisp green bean sprouts fill the wooden bowl on the table.", "kr": "싹이 트다", "kr2": "새싹", "syn": "bud, shoot", "ant": "wilt", "colloc": "sprout out of soil / fresh bean sprouts", "photo": "./hub_3a/photos/3a_v12_sprout_1.jpg", "photo2": "./hub_3a/photos/3a_v12_sprout_2.jpg", "mp3": ""}, {"idx": 3, "w": "gentle", "pron": "JEN·tul", "pos": "adj.", "def": "soft, kind, and mild; never rough, loud, or harmful", "ex": "A gentle spring rain soaked the thirsty sprouts without bending them.", "pos2": "", "def2": "", "ex2": "", "kr": "온화한, 부드러운", "kr2": "", "syn": "mild, soft", "ant": "rough, harsh", "colloc": "a gentle spring rain", "photo": "./hub_3a/photos/3a_v12_gentle.jpg", "photo2": "", "mp3": ""}, {"idx": 4, "w": "spray", "pron": "SPRAY", "pos": "v.", "def": "to send fine tiny drops of water or mist flying through the air", "ex": "Use a clean mist bottle to spray water onto young fern leaves.", "pos2": "n.", "def2": "a cloud of fine water drops flying off waves or a nozzle", "ex2": "Cool white ocean spray splashed over dark rocks along the shore.", "kr": "뿌리다, 분무하다", "kr2": "물보라, 분무", "syn": "mist, splash", "ant": "", "colloc": "spray water onto leaves / ocean spray", "photo": "./hub_3a/photos/3a_v12_spray_1.jpg", "photo2": "./hub_3a/photos/3a_v12_spray_2.jpg", "mp3": ""}, {"idx": 5, "w": "curious", "pron": "KYOOR·ee·us", "pos": "adj.", "def": "eager to ask questions, look closely, and learn new things", "ex": "The curious red squirrel peeked out from behind the oak trunk.", "pos2": "", "def2": "", "ex2": "", "kr": "호기심 많은", "kr2": "", "syn": "eager, inquisitive", "ant": "bored", "colloc": "a curious learner / curious squirrel", "photo": "./hub_3a/photos/3a_v12_curious.jpg", "photo2": "", "mp3": ""}, {"idx": 6, "w": "absorb", "pron": "ab·ZORB", "pos": "v.", "def": "to soak up water, light, or sound into a material", "ex": "Dry kitchen sponges absorb spilled water from the counter fast.", "pos2": "", "def2": "", "ex2": "", "kr": "흡수하다, 빨아들이다", "kr2": "", "syn": "soak up, take in", "ant": "drip, release", "colloc": "absorb water fast", "photo": "./hub_3a/photos/3a_v12_absorb.jpg", "photo2": "", "mp3": ""}, {"idx": 7, "w": "collapse", "pron": "kuh·LAPS", "pos": "v.", "def": "to fall down or cave in suddenly when support gives way", "ex": "Tall wet sandcastles collapse under high afternoon ocean waves.", "pos2": "n.", "def2": "a sudden fall, cave-in, or tumble of a wall or pile", "ex2": "Heavy rain caused the sudden collapse of an old dry stone wall.", "kr": "무너지다, 붕괴하다", "kr2": "붕괴, 무너짐", "syn": "cave in, tumble", "ant": "stand, rise", "colloc": "collapse under waves / wall collapse", "photo": "./hub_3a/photos/3a_v12_collapse_1.jpg", "photo2": "./hub_3a/photos/3a_v12_collapse_2.jpg", "mp3": ""}, {"idx": 8, "w": "survive", "pron": "sur·VYV", "pos": "v.", "def": "to stay alive and keep going through hard weather or trouble", "ex": "Desert cactus plants survive through dry months by storing water.", "pos2": "", "def2": "", "ex2": "", "kr": "살아남다, 생존하다", "kr2": "", "syn": "live on, endure", "ant": "perish", "colloc": "survive through dry months", "photo": "./hub_3a/photos/3a_v12_survive.jpg", "photo2": "", "mp3": ""}, {"idx": 9, "w": "coast", "pron": "KOHST", "pos": "n.", "def": "the strip of land right beside an ocean or large sea", "ex": "Steep gray cliffs guard the windy coast beside blue ocean waves.", "pos2": "v.", "def2": "to glide smoothly downhill without pedaling or pushing", "ex2": "Bikes coast easily along the smooth hill road to town.", "kr": "해안, 바닷가", "kr2": "타력 주행하다, 미끄러져 가다", "syn": "shore, glide", "ant": "", "colloc": "along the coast / coast down a hill", "photo": "./hub_3a/photos/3a_v12_coast_1.jpg", "photo2": "./hub_3a/photos/3a_v12_coast_2.jpg", "mp3": ""}, {"idx": 10, "w": "float", "pron": "FLOHT", "pos": "v.", "def": "to rest gently on top of water or drift lightly in air", "ex": "Light wooden boats float calmly on the mirror-still lake.", "pos2": "n.", "def2": "a decorated wagon or truck in a street festival parade", "ex2": "Children waved at the bright flower float rolling down Main Street.", "kr": "뜨다, 떠다니다", "kr2": "퍼레이드 꽃차", "syn": "drift, bob", "ant": "sink, drop", "colloc": "float on the lake / flower float", "photo": "./hub_3a/photos/3a_v12_float_1.jpg", "photo2": "./hub_3a/photos/3a_v12_float_2.jpg", "mp3": ""}], "passage_title": "How Coastal Seeds Survive", "paras": ["Along the rocky sea coast, salty spray flies high whenever blue waves hit dark stone. Curious students Seojun and Hana wondered how green plants could sprout and survive right beside harsh salt water. Today their science teacher brought them to a windy coastal hill to find out.", "First, Hana bent down beside a low cushion of green grass. Its thick roots spread like a tight woven mat under sandy earth. \"When big waves pull at the sand, these roots stop the bank from starting to collapse,\" their teacher explained. Even when rough ocean spray hit the leaves, the waxy skin kept salt out.", "Next, Seojun noticed dry, hollow seed pods lying on a flat rock. \"Why do those pods float on sea water instead of sinking?\" he asked.", "\"Air pockets inside each hard shell let coastal seeds float across calm bays until gentle waves carry them onto fresh sand,\" his teacher answered. To test how young sprouts drink rain without washing away, Seojun poured a cup of water onto two trays.", "One tray held bare sand, and water ran right off it. The second tray held dark soil mixed with old leaves. Like a kitchen sponge, the rich dark soil began to absorb water drops fast while holding each sprout firm.", "Walking back up the smooth hill, Hana watched cyclists coast down the road beside blooming green grass. Seeing how roots, waxy leaves, and floating seeds work together answered every curious question about coastal life."], "helpers": [["waxy skin", "a smooth outer cover on leaves that stops salt and water loss"], ["seed pods", "dry plant cases that hold seeds safely inside"], ["air pockets", "tiny trapped spaces of air that help objects stay on top of water"], ["bare sand", "plain sand with no plants or dark soil mixed in"]], "quiz": [{"stem": "Kitchen sponges quickly _____ spilled juice off a wooden table.", "choices": ["A) collapse", "B) spray", "C) coast", "D) absorb"], "answer": "D) absorb"}, {"stem": "Hollow seed pods _____ calmly across the bay until they reach sand.", "choices": ["A) survive", "B) collapse", "C) float", "D) sprout"], "answer": "C) float"}, {"stem": "A _____ spring breeze felt soft and mild across the meadow.", "choices": ["A) curious", "B) gentle", "C) sharp", "D) rough"], "answer": "B) gentle"}, {"stem": "Bean seeds need warm soil and water before tiny green shoots _____.", "choices": ["A) collapse", "B) coast", "C) absorb", "D) sprout"], "answer": "D) sprout"}, {"stem": "_____ students asked why waxy leaves keep salty spray out.", "choices": ["A) Curious", "B) Empty", "C) Flat", "D) Gentle"], "answer": "A) Curious"}, {"stem": "Hardy plants along the windy _____ can _____ rough storms.", "choices": ["A) float / absorb", "B) coast / survive", "C) spray / collapse", "D) spread / sprout"], "answer": "B) coast / survive"}], "story_mp3": "", "video_mp4": ""}, {"unit": 6, "title": "Seasons, Sky & Structures", "theme": "Design, Measure & Cycles", "genre": "History & Craft", "big_q": "How do builders and sky watchers measure, balance, and plan shelters across changing seasons?", "hero": "./hub_3a/photos/3a_v12_u6_hero.jpg", "words": [{"idx": 1, "w": "harvest", "pron": "HAHR·vist", "pos": "v.", "def": "to pick and gather ripe apples, grain, or vegetables from fields", "ex": "Farmers harvest ripe red apples from orchard trees in October.", "pos2": "n.", "def2": "all the ripe crops gathered during one autumn season", "ex2": "Baskets of pumpkins and corn filled the porch after the harvest.", "kr": "수확하다, 거두다", "kr2": "수확, 추수", "syn": "gather, pick", "ant": "plant, sow", "colloc": "harvest ripe apples / autumn harvest", "photo": "./hub_3a/photos/3a_v12_harvest_1.jpg", "photo2": "./hub_3a/photos/3a_v12_harvest_2.jpg", "mp3": ""}, {"idx": 2, "w": "balance", "pron": "BAL·uns", "pos": "n.", "def": "an even steadiness where both sides carry equal weight without tipping", "ex": "Smooth river stones stacked in careful balance stood by the creek.", "pos2": "v.", "def2": "to hold or weigh two sides steadily so neither falls over", "ex2": "Use a brass scale to balance silver weights against small stones.", "kr": "균형, 평형", "kr2": "균형을 잡다", "syn": "steadiness, evenness", "ant": "tilt, wobble", "colloc": "keep your balance / balance on a scale", "photo": "./hub_3a/photos/3a_v12_balance_1.jpg", "photo2": "./hub_3a/photos/3a_v12_balance_2.jpg", "mp3": ""}, {"idx": 3, "w": "observe", "pron": "ub·ZURV", "pos": "v.", "def": "to watch someone or something closely over time to learn facts", "ex": "Young sky watchers observe bright stars through a telescope at night.", "pos2": "", "def2": "", "ex2": "", "kr": "관찰하다, 지켜보다", "kr2": "", "syn": "watch, study", "ant": "ignore, skip", "colloc": "observe stars through a telescope", "photo": "./hub_3a/photos/3a_v12_observe.jpg", "photo2": "", "mp3": ""}, {"idx": 4, "w": "stretch", "pron": "STRECH", "pos": "v.", "def": "to pull or reach out smoothly to make something longer or looser", "ex": "Warm cats stretch their front legs across a sunny rug.", "pos2": "n.", "def2": "one long, continuous piece of road, beach, or open time", "ex2": "A wide stretch of golden sand curved beside the blue sea.", "kr": "늘이다, 뻗다", "kr2": "뻗은 구간, 구역", "syn": "extend, reach", "ant": "shrink", "colloc": "stretch across a rug / stretch of beach", "photo": "./hub_3a/photos/3a_v12_stretch_1.jpg", "photo2": "./hub_3a/photos/3a_v12_stretch_2.jpg", "mp3": ""}, {"idx": 5, "w": "split", "pron": "SPLIT", "pos": "v.", "def": "to break, cut, or share one whole thing into two or more parts", "ex": "Workers split thick oak logs into neat firewood pieces for winter.", "pos2": "n.", "def2": "a straight narrow break or opening between two halves", "ex2": "A tall granite rock showed a clean split down its center.", "kr": "쪼개다, 나누다", "kr2": "갈라진 틈, 분열", "syn": "divide, crack", "ant": "join, unite", "colloc": "split logs into pieces / clean rock split", "photo": "./hub_3a/photos/3a_v12_split_1.jpg", "photo2": "./hub_3a/photos/3a_v12_split_2.jpg", "mp3": ""}, {"idx": 6, "w": "form", "pron": "FORM", "pos": "v.", "def": "to take shape, grow, or come together to make something", "ex": "Tall white clouds begin to form over warm summer hills.", "pos2": "n.", "def2": "the outer shape of an object, or a printed sheet with blanks", "ex2": "Round clay bowls sat in neat rows showing smooth pottery forms.", "kr": "형성하다, 이루다", "kr2": "형태, 모양, 서식", "syn": "shape, make", "ant": "", "colloc": "clouds form over hills / pottery form", "photo": "./hub_3a/photos/3a_v12_form_1.jpg", "photo2": "./hub_3a/photos/3a_v12_form_2.jpg", "mp3": ""}, {"idx": 7, "w": "rotate", "pron": "ROH·tayt", "pos": "v.", "def": "to turn or spin smoothly around a center point or line", "ex": "Bright paper pinwheels rotate fast in a steady garden breeze.", "pos2": "", "def2": "", "ex2": "", "kr": "회전하다, 돌다", "kr2": "", "syn": "spin, turn", "ant": "halt, freeze", "colloc": "rotate in a breeze", "photo": "./hub_3a/photos/3a_v12_rotate.jpg", "photo2": "", "mp3": ""}, {"idx": 8, "w": "bloom", "pron": "BLOOM", "pos": "v.", "def": "to open bright petals into full flower in warm weather", "ex": "Pink cherry trees bloom along the park path every April.", "pos2": "n.", "def2": "a single bright open flower on a stem or branch", "ex2": "A fresh pink lotus bloom floated above the green pond leaves.", "kr": "꽃이 피다", "kr2": "꽃, 개화", "syn": "blossom, open", "ant": "fade, wilt", "colloc": "bloom along the path / lotus bloom", "photo": "./hub_3a/photos/3a_v12_bloom_1.jpg", "photo2": "./hub_3a/photos/3a_v12_bloom_2.jpg", "mp3": ""}, {"idx": 9, "w": "measure", "pron": "MEZH·ur", "pos": "v.", "def": "to find the exact length, width, weight, or amount of something", "ex": "Always measure pine boards twice with a tape before cutting.", "pos2": "n.", "def2": "a standard size unit or kitchen tool used for finding amounts", "ex2": "Pour one cup of milk using the clear glass kitchen measure.", "kr": "측정하다, 재다", "kr2": "치수, 계량컵", "syn": "gauge, check size", "ant": "guess", "colloc": "measure with a tape / glass measure", "photo": "./hub_3a/photos/3a_v12_measure_1.jpg", "photo2": "./hub_3a/photos/3a_v12_measure_2.jpg", "mp3": ""}, {"idx": 10, "w": "shelter", "pron": "SHEL·tur", "pos": "n.", "def": "a safe covered roof, cabin, or nook that keeps wind and rain out", "ex": "Walkers rested inside a wooden mountain shelter during rain.", "pos2": "v.", "def2": "to cover and keep someone or something safe from bad weather", "ex2": "Thick oak leaves shelter tiny birds' nests from heavy rain.", "kr": "대피소, 피난처", "kr2": "보호하다, 가려주다", "syn": "cover, refuge", "ant": "expose", "colloc": "wooden trail shelter / shelter from rain", "photo": "./hub_3a/photos/3a_v12_shelter_1.jpg", "photo2": "./hub_3a/photos/3a_v12_shelter_2.jpg", "mp3": ""}], "passage_title": "The Valley Sundial & Harvest Shelter", "paras": ["Every spring, cherry trees bloom beside Oak Valley Community Garden, and families plant beans, corn, and pumpkins. By autumn, everyone helps harvest baskets of bright food. This year, Jisoo and Minho joined their neighbor, Uncle Kang, to build a wooden garden shelter and a stone sundial nearby.", "First, they walked out at morning, noon, and afternoon to observe how sunlight moved across the open stretch of grass. \"Earth rotates steadily every day,\" Uncle Kang told them. \"Because our planet turns, shadows stretch long at morning, grow short at noon, and swing east by evening.\"", "Next, Jisoo pulled out a steel tape to measure the flat wood beams, while Minho marked smooth cedar boards with pencil lines.", "To make sure the roof would never tilt or wobble, Uncle Kang showed them how stone posts form a strong base that holds each beam in steady balance. \"Never split dry wood near a nail hole,\" he warned, showing them how to drill neat holes first so every board stayed whole.", "Outside the shelter, they arranged twelve smooth stones in a neat circle around a tall center post. As Earth continued to rotate through the afternoon, the post's shadow touched each stone mark like a silent clock.", "When sudden October rain began to fall, the whole team stepped inside their new wooden shelter with warm apple slices from the fall harvest. Watching shadows, measuring wood, and balancing stone had built a shelter ready for every season."], "helpers": [["stone sundial", "an outdoor circle of stones that uses sun shadows to tell time"], ["cedar boards", "strong, sweet-smelling wood boards used for outdoor roofs"], ["center post", "a straight wooden or stone pole standing upright in the middle"], ["silent clock", "a shadow dial that marks hours quietly without moving hands"]], "quiz": [{"stem": "Always _____ pine boards twice with a ruler before cutting.", "choices": ["A) measure", "B) bloom", "C) rotate", "D) harvest"], "answer": "A) measure"}, {"stem": "Cherry trees _____ with bright pink petals every warm April.", "choices": ["A) split", "B) rotate", "C) bloom", "D) shelter"], "answer": "C) bloom"}, {"stem": "Earth takes twenty-four hours to _____ once on its center line.", "choices": ["A) split", "B) harvest", "C) measure", "D) rotate"], "answer": "D) rotate"}, {"stem": "Wide stone piers keep heavy wooden roofs in steady _____.", "choices": ["A) harvest", "B) balance", "C) split", "D) bloom"], "answer": "B) balance"}, {"stem": "Hikers stepped inside a dry wooden _____ when autumn rain fell.", "choices": ["A) measure", "B) form", "C) shelter", "D) rotate"], "answer": "C) shelter"}, {"stem": "Sky watchers _____ how shadows _____ longer before sunset.", "choices": ["A) observe / stretch", "B) harvest / split", "C) bloom / balance", "D) shelter / form"], "answer": "A) observe / stretch"}], "story_mp3": "", "video_mp4": ""}], "has_smartboard": true};
+    let curU = 0, curMode = 'words', showKr = false, gIdx = 0, qIdx = 0, qScore = 0, fcIdx = 0, fcBack = false, mSel = -1, mDone = {};
     const aud = document.getElementById('hubAudio');
-    const podAud = document.getElementById('podAudio');
-    let activeCues = [];
-    let activeMode = 'none';
 
-    function escH(s) {
-      const d = document.createElement('div');
-      d.textContent = s == null ? '' : String(s);
-      return d.innerHTML;
-    }
-
-    function clearHighlights() {
-      document.querySelectorAll('.sent-span.playing').forEach(el => el.classList.remove('playing'));
-    }
-
-    function stopAllAudio() {
-      activeMode = 'none';
-      activeCues = [];
+    function escH(s) { const d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; }
+    function stopAll() {
       try { aud.pause(); aud.currentTime = 0; } catch(e) {}
-      try { podAud.pause(); } catch(e) {}
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      clearHighlights();
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
     }
-
-    function playPodcastRate(rate) {
-      stopAllAudio();
-      podAud.playbackRate = rate;
-      podAud.currentTime = 0;
-      podAud.play().catch(() => {});
-    }
-
-    function playWord(idx, rate) {
-      stopAllAudio();
-      const w = HUB.unit.words[idx];
-      aud.src = w.mp3;
-      aud.playbackRate = rate;
-      aud.play().catch(() => {});
-    }
-
-    function playSentence(idx, rate) {
-      stopAllAudio();
-      const c = HUB.unit.cues[idx];
-      const el = document.getElementById('sent_' + idx);
-      if (el) el.classList.add('playing');
-      aud.onended = () => { if (el) el.classList.remove('playing'); };
-      aud.src = c.sent_mp3;
-      aud.playbackRate = rate;
-      aud.play().catch(() => {});
-    }
-
-    function playKaraokeTrack(rate) {
-      stopAllAudio();
-      activeMode = rate < 0.95 ? '085' : '100';
-      activeCues = HUB.unit.cues;
-      aud.onended = () => { clearHighlights(); activeMode = 'none'; };
-      aud.src = activeMode === '085' ? HUB.unit.story085Mp3 : HUB.unit.story100Mp3;
-      aud.playbackRate = 1.0;
-      aud.play().catch(() => {});
-    }
-
-    aud.addEventListener('timeupdate', () => {
-      if (activeMode === 'none' || !activeCues.length) return;
-      const t = aud.currentTime;
-      const isSlow = activeMode === '085';
-      let hit = -1;
-      for (let i = 0; i < activeCues.length; i++) {
-        const st = isSlow ? activeCues[i].start_085x : activeCues[i].start_100x;
-        const en = isSlow ? activeCues[i].end_085x : activeCues[i].end_100x;
-        if (t >= st && t <= en + 0.12) { hit = i; break; }
+    function speakText(txt, rate, mp3Url) {
+      stopAll();
+      if (mp3Url) {
+        aud.src = mp3Url;
+        aud.playbackRate = rate;
+        aud.play().catch(() => ttsFallback(txt, rate));
+        return;
       }
-      clearHighlights();
-      if (hit >= 0) {
-        const el = document.getElementById('sent_' + hit);
-        if (el) el.classList.add('playing');
-      }
-    });
-
-    function switchTab(t) {
-      document.getElementById('audioPane').style.display = t === 'audio' ? 'block' : 'none';
-      document.getElementById('gamesPane').style.display = t === 'games' ? 'block' : 'none';
-      document.getElementById('tabAudio').classList.toggle('active', t === 'audio');
-      document.getElementById('tabGames').classList.toggle('active', t === 'games');
-      if (t === 'games') drawHubGame();
+      ttsFallback(txt, rate);
+    }
+    function ttsFallback(txt, rate) {
+      if (!window.speechSynthesis) return;
+      const u = new SpeechSynthesisUtterance(txt);
+      u.lang = 'en-US';
+      u.rate = rate;
+      window.speechSynthesis.speak(u);
+    }
+    function toggleKr() {
+      showKr = !showKr;
+      document.body.classList.toggle('show-kr', showKr);
+      document.getElementById('krToggleBtn').classList.toggle('active', showKr);
+    }
+    function selectUnit(idx) {
+      stopAll();
+      curU = Math.max(0, Math.min(DATA.units.length - 1, idx));
+      qIdx = 0; qScore = 0; fcIdx = 0; fcBack = false; mSel = -1; mDone = {};
+      renderTabs();
+      renderStage();
+    }
+    function setMode(m) {
+      stopAll();
+      curMode = m;
+      ['words', 'story', 'games'].forEach(k => document.getElementById('tab-' + k).classList.toggle('active', k === m));
+      renderStage();
+    }
+    function renderTabs() {
+      document.getElementById('unitTabs').innerHTML = DATA.units.map((u, i) =>
+        `<button class="pill-btn ${i === curU ? 'active' : ''}" onclick="selectUnit(${i})">Unit ${u.unit}: ${escH(u.title)}</button>`
+      ).join('');
+    }
+    function playWordCard(wi, rate) {
+      const w = DATA.units[curU].words[wi];
+      let spoken = `${w.w}. ${w.pos} ${w.def}. ${w.ex}`;
+      if (w.def2) spoken += ` Second meaning: ${w.pos2} ${w.def2}. ${w.ex2}`;
+      speakText(spoken, rate, w.mp3);
+    }
+    function playStory(rate) {
+      const u = DATA.units[curU];
+      const fullTxt = u.passage_title + '. ' + u.paras.join(' ');
+      speakText(fullTxt, rate, u.story_mp3);
     }
 
-    // Populate Unit 1 Shades, Story, Helpers, Words, Roster
-    document.getElementById('shadesStrip').innerHTML = HUB.unit.shades.map((s, i) => `
-      <div class="shade-step">
-        <div style="font-size:11px;font-weight:700;color:#964A35;">SHADE ${i + 1}</div>
-        <strong style="font-size:15px;color:#124247;">${escH(s.word)}</strong>
-        <div style="color:#475569;margin-top:2px;">${escH(s.gloss)}</div>
-      </div>
-    `).join('');
-
-    document.getElementById('storyKaraokeBody').innerHTML = HUB.unit.cues.map((c, idx) =>
-      `<span class="sent-span" id="sent_${idx}" onclick="playSentence(${idx}, 1.0)" title="Tap to listen">${escH(c.text)}</span>`
-    ).join(' ');
-
-    document.getElementById('helpersGrid').innerHTML = HUB.unit.helpers.map(h =>
-      `<div class="helper-item"><strong>${escH(h.phrase)}</strong> – ${escH(h.gloss)}</div>`
-    ).join('');
-
-    document.getElementById('wordsContainer').innerHTML = HUB.unit.words.map((w, idx) => {
-      const syn = w.synonyms && w.synonyms.length ? `<strong>Synonyms:</strong> ${escH(w.synonyms.join(', '))}` : '';
-      const ant = w.antonyms && w.antonyms.length ? ` · <strong>Antonyms:</strong> ${escH(w.antonyms.join(', '))}` : '';
-      const sense2 = w.def2 ? `
-        <div class="sense-box"><strong>2. (${escH(w.pos2)})</strong> ${escH(w.def2)} ${w.kr2 ? `<span class="kr-pill">${escH(w.kr2)}</span>` : ''}</div>
-        <div class="ex-box"><strong>Example 2:</strong> ${escH(w.ex2)}</div>
-      ` : '';
-      return `
-        <div class="word-card">
-          <div class="word-photo-wrap"><img src="${escH(w.photo)}" alt="${escH(w.w)}" loading="lazy"/></div>
-          <div>
+    function renderStage() {
+      const u = DATA.units[curU];
+      const st = document.getElementById('mainStage');
+      if (curMode === 'words') {
+        const vidHtml = u.video_mp4 ? `<div style="background:#FFF;border:1px solid #CBD5E1;border-radius:12px;padding:14px;margin-bottom:16px;"><strong>Unit ${u.unit} Opener Video</strong><video controls playsinline style="width:100%;max-height:340px;border-radius:8px;margin-top:8px;" src="${u.video_mp4}"></video></div>` : '';
+        st.innerHTML = vidHtml + `<div class="word-grid">` + u.words.map((w, i) => {
+          const imgBlock = w.photo2
+            ? `<div class="dual-wrap"><div class="dual-cell"><span class="dual-badge">1</span><img src="${escH(w.photo)}" draggable="false" alt="${escH(w.w)} 1"/></div><div class="dual-cell"><span class="dual-badge">2</span><img src="${escH(w.photo2)}" draggable="false" alt="${escH(w.w)} 2"/></div></div>`
+            : `<img src="${escH(w.photo)}" draggable="false" alt="${escH(w.w)}"/>`;
+          const s2 = w.def2 ? `<div style="margin-top:8px;padding-top:6px;border-top:1px dotted #CBD5E1;"><div><strong>2. <em>${escH(w.pos2)}</em></strong> ${escH(w.def2)}</div><div style="font-style:italic;color:#334155;margin-top:2px;">${escH(w.ex2)}</div>${w.kr2 ? `<span class="kr-tag">뜻 2: ${escH(w.kr2)}</span>` : ''}</div>` : '';
+          return `<div class="w-card">
             <div>
-              <strong style="font-size:18px;color:#124247;">${w.idx}. ${escH(w.w)}</strong>
-              <span style="color:#64748B;font-size:13px;margin-left:4px;">/${escH(w.pron)}/ · ${escH(w.pos)}</span>
-              ${w.kr ? `<span class="kr-pill">${escH(w.kr)}</span>` : ''}
+              <div class="w-imgs">${imgBlock}</div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;">
+                <span style="font-size:21px;font-weight:800;color:#0F172A;">${w.idx}. ${escH(w.w)}</span>
+                <span style="font-size:13px;color:#64748B;">/${escH(w.pron)}/</span>
+              </div>
+              <div style="margin-top:6px;font-size:14.5px;line-height:1.45;">
+                <div><strong>${w.def2 ? '1. ' : ''}<em>${escH(w.pos)}</em></strong> ${escH(w.def)}</div>
+                <div style="font-style:italic;color:#334155;margin-top:2px;">${escH(w.ex)}</div>
+                ${w.kr ? `<span class="kr-tag">뜻: ${escH(w.kr)}</span>` : ''}
+                ${s2}
+              </div>
+              ${w.syn ? `<div style="font-size:12.5px;color:#475569;margin-top:8px;"><strong>Synonyms:</strong> ${escH(w.syn)}${w.ant ? ' · <strong>Antonyms:</strong> ' + escH(w.ant) : ''}</div>` : ''}
             </div>
-            <div class="sense-box"><strong>${w.def2 ? '1. ' : 'Meaning: '}</strong>${escH(w.def)}</div>
-            <div class="ex-box"><strong>Example:</strong> ${escH(w.ex)}</div>
-            ${sense2}
-            <div class="meta-row">${syn}${ant} · <strong>Go Together:</strong> ${escH(w.collocation)}</div>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:6px;white-space:nowrap;">
-            <button onclick="playWord(${idx}, 1.0)">▶ 1.0x</button>
-            <button class="slow" onclick="playWord(${idx}, 0.85)">🐢 0.85x</button>
-          </div>
-        </div>
-      `;
-    }).join('');
-
-    document.getElementById('rosterGrid').innerHTML = HUB.roster.map(r => `
-      <div class="roster-card" style="${r.unit === 1 ? 'border-color:#1D636B;background:#EAF4F5;' : ''}">
-        <div style="font-size:11px;font-weight:700;color:#964A35;">UNIT ${r.unit} · ${escH(r.cw_units)}</div>
-        <strong style="font-size:14.5px;color:#0F172A;">${escH(r.title)}</strong>
-        <div style="color:#475569;margin-top:3px;">${escH(r.theme)} · ${escH(r.genre)}</div>
-      </div>
-    `).join('');
-
-    // 4-Game Practice Studio
-    let hg = 0, hFc = 0, hFlip = false, hSel = null, hQi = 0, hQs = 0, hSi = 0;
-    function setHubG(m) {
-      hg = m; hFc = 0; hFlip = false; hQi = 0; hQs = 0; hSi = 0; hSel = null;
-      [0, 1, 2, 3].forEach(i => { document.getElementById('hg' + i).className = i === m ? '' : 'slow'; });
-      drawHubGame();
-    }
-    function drawHubGame() {
-      const st = document.getElementById('hubGameStage');
-      const ws = HUB.unit.words;
-      if (hg === 0) {
-        const w = ws[hFc % ws.length];
-        st.innerHTML = `<div class="hfc-scene" onclick="hFlip=!hFlip;document.getElementById('hfcIn').classList.toggle('flipped',hFlip);">
-          <div class="hfc-inner ${hFlip ? 'flipped' : ''}" id="hfcIn">
-            <div class="hfc-face front">
-              <img src="${escH(w.photo)}" alt="${escH(w.w)}" style="max-height:110px;max-width:180px;object-fit:contain;border-radius:8px;margin-bottom:8px;"/>
-              <div style="font-size:32px;font-weight:800;color:#124247;">${escH(w.w)}</div>
-              <div style="color:#64748B;margin-top:4px;">/${escH(w.pron)}/ · ${escH(w.pos)} (Tap to flip)</div>
+            <div style="display:flex;gap:8px;margin-top:6px;">
+              <button class="pill-btn" onclick="playWordCard(${i}, 1.0)">▶ 1.0x Natural</button>
+              <button class="pill-btn" onclick="playWordCard(${i}, 0.85)">0.85x Learner</button>
             </div>
-            <div class="hfc-face back">
-              <div style="font-size:19px;font-weight:700;color:#0F172A;">${escH(w.def)} ${w.kr ? '(' + escH(w.kr) + ')' : ''}</div>
-              <div style="margin-top:8px;color:#475569;font-style:italic;">"${escH(w.ex)}"</div>
-              ${w.def2 ? `<div style="margin-top:8px;font-size:13.5px;color:#0F766E;"><strong>Sense 2 (${escH(w.pos2)}):</strong> ${escH(w.def2)}</div>` : ''}
+          </div>`;
+        }).join('') + `</div>`;
+      } else if (curMode === 'story') {
+        const helpers = (u.helpers || []).map(h => `<span style="display:inline-block;margin:3px 10px 3px 0;">• <strong>${escH(h[0])}</strong> – ${escH(h[1])}</span>`).join('');
+        st.innerHTML = `
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+            <div>
+              <div style="font-size:12px;font-weight:800;color:var(--col);text-transform:uppercase;">Unit ${u.unit} Reading · ${escH(u.genre)}</div>
+              <h2 style="margin:2px 0;">${escH(u.passage_title)}</h2>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="pill-btn active" onclick="playStory(1.0)">▶ Listen 1.0x</button>
+              <button class="pill-btn" onclick="playStory(0.85)">Listen 0.85x</button>
             </div>
           </div>
-        </div>
-        <div style="display:flex;justify-content:space-between;margin-top:12px;">
-          <button class="slow" onclick="hFc=(hFc+HUB.unit.words.length-1)%HUB.unit.words.length;hFlip=false;drawHubGame()">◀ Prev</button>
-          <button onclick="playWord(hFc%HUB.unit.words.length, 0.95)">🔊 Listen</button>
-          <button class="slow" onclick="hFc=(hFc+1)%HUB.unit.words.length;hFlip=false;drawHubGame()">Next ▶</button>
-        </div>`;
-      } else if (hg === 1) {
-        const pick = [...ws].sort(() => Math.random() - 0.5).slice(0, 6);
-        const tiles = [];
-        pick.forEach((w, i) => { tiles.push({id: i, t: 'w', txt: w.w, mp3: w.mp3}); tiles.push({id: i, t: 'd', txt: w.def}); });
-        tiles.sort(() => Math.random() - 0.5);
-        st.innerHTML = `<div style="font-weight:700;color:#475569;">Match each Unit 1 word with its definition!</div><div class="tile-grid" id="hmGrid"></div><button style="margin-top:12px;" onclick="drawHubGame()">🔄 New Board</button>`;
-        const g = document.getElementById('hmGrid');
-        tiles.forEach(it => {
-          const d = document.createElement('div'); d.className = 'tile'; d.textContent = it.txt;
-          d.onclick = () => {
-            if (d.classList.contains('done')) return;
-            if (!hSel) { hSel = {el: d, it}; d.classList.add('sel'); }
-            else if (hSel.el === d) { d.classList.remove('sel'); hSel = null; }
-            else if (hSel.it.id === it.id && hSel.it.t !== it.t) {
-              d.classList.add('done'); hSel.el.classList.remove('sel'); hSel.el.classList.add('done');
-              const mp3 = it.mp3 || hSel.it.mp3;
-              if (mp3) { stopAllAudio(); aud.src = mp3; aud.playbackRate = 1.0; aud.play().catch(() => {}); }
-              hSel = null;
-            } else { hSel.el.classList.remove('sel'); hSel = null; }
-          };
-          g.appendChild(d);
-        });
-      } else if (hg === 2) {
-        const qs = HUB.quiz;
-        const q = qs[hQi % qs.length];
-        st.innerHTML = `<div style="font-size:13px;font-weight:700;color:#64748B;">${escH(q.cat)} · Item ${(hQi % qs.length) + 1}/${qs.length} · Score: ${hQs}</div>
-          <div style="font-size:17px;font-weight:700;margin:8px 0 12px 0;">${escH(q.stem)}</div>
-          <div class="tile-grid" id="hqCh"></div>
-          <div id="hqFb" style="margin-top:10px;font-weight:700;"></div>`;
-        const ch = document.getElementById('hqCh');
-        q.choices.forEach(c => {
-          const b = document.createElement('div'); b.className = 'tile'; b.textContent = c;
-          b.onclick = () => {
-            const letter = c.trim()[0].toUpperCase();
-            const ansLetters = q.answer.toUpperCase().match(/\b[A-D]\b/g) || [q.answer.trim()[0].toUpperCase()];
-            const ok = ansLetters.includes(letter);
-            document.getElementById('hqFb').innerHTML = ok
-              ? `<span style="color:#059669;">STRONG! Answer: ${escH(q.answer)}</span> <button onclick="hQi++;drawHubGame()">Next ▶</button>`
-              : `<span style="color:#DC2626;">NOT QUITE — check the trail clues!</span>`;
-            if (ok) hQs++;
-          };
-          ch.appendChild(b);
-        });
+          ${helpers ? `<div class="helper-strip"><strong>Reading Helper Phrases:</strong><br/>${helpers}</div>` : ''}
+          <div class="story-box">${u.paras.map((p, pi) => `<p style="margin:0 0 14px;"><strong>[${pi+1}]</strong> ${escH(p)}</p>`).join('')}</div>
+        `;
       } else {
-        const w = ws[hSi % ws.length];
-        st.innerHTML = `<div style="color:#475569;">Read the meaning &amp; tap Hear Word, then spell it:</div>
-          <div style="font-size:18px;font-weight:700;margin:8px 0;">"${escH(w.def)}" ${w.kr ? '(' + escH(w.kr) + ')' : ''}</div>
-          <button style="margin-bottom:10px;" onclick="playWord(hSi%HUB.unit.words.length, 0.85)">🔊 Hear Word (0.85x)</button>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;">
-            <input id="hSpIn" placeholder="${w.w.length} letters..." style="font-size:16px;padding:8px 10px;border:2px solid #94A3B8;border-radius:7px;"/>
-            <button onclick="chkHubSp('${w.w}')">Check</button>
-            <button class="slow" onclick="hSi++;drawHubGame()">Next ▶</button>
-          </div>
-          <div id="hSpFb" style="margin-top:8px;font-weight:700;"></div>`;
+        renderGames(u, st);
       }
     }
-    function chkHubSp(ans) {
-      const v = (document.getElementById('hSpIn').value || '').trim().toLowerCase();
-      document.getElementById('hSpFb').innerHTML = v === ans.toLowerCase()
-        ? `<span style="color:#059669;">STRONG! "${escH(ans)}"</span> <button onclick="hSi++;drawHubGame()">Next ▶</button>`
-        : `<span style="color:#DC2626;">NOT QUITE — starts with "${escH(ans.slice(0, 2))}..."</span>`;
+
+    function renderGames(u, st) {
+      const nav = `<div style="display:flex;justify-content:center;gap:8px;margin-bottom:16px;flex-wrap:wrap;">
+        <button class="pill-btn ${gIdx===0?'active':''}" onclick="gIdx=0;renderStage()">1. Flashcards</button>
+        <button class="pill-btn ${gIdx===1?'active':''}" onclick="gIdx=1;renderStage()">2. Meaning Match</button>
+        <button class="pill-btn ${gIdx===2?'active':''}" onclick="gIdx=2;renderStage()">3. Mastery Quiz</button>
+        <button class="pill-btn ${gIdx===3?'active':''}" onclick="gIdx=3;renderStage()">4. Listen &amp; Spell</button>
+      </div>`;
+      if (gIdx === 0) {
+        const w = u.words[fcIdx % u.words.length];
+        st.innerHTML = nav + `<div class="game-card">
+          <div onclick="fcBack=!fcBack;renderStage()" style="cursor:pointer;padding:26px;border:2px solid var(--col);border-radius:12px;background:#FAF8F4;min-height:220px;display:flex;flex-direction:column;justify-content:center;align-items:center;">
+            ${!fcBack
+              ? `<img src="${escH(w.photo)}" draggable="false" style="max-height:110px;object-fit:contain;border-radius:8px;margin-bottom:10px;"/><div style="font-size:30px;font-weight:800;">${escH(w.w)}</div><div style="color:#64748B;">/${escH(w.pron)}/ · ${escH(w.pos)} (Tap card to flip)</div>`
+              : `<div style="font-size:20px;font-weight:700;">${escH(w.def)}</div><div style="font-style:italic;color:#334155;margin-top:8px;">${escH(w.ex)}</div>`}
+          </div>
+          <div style="display:flex;justify-content:center;gap:10px;margin-top:14px;">
+            <button class="pill-btn" onclick="fcIdx=(fcIdx+u.words.length-1)%u.words.length;fcBack=false;renderStage()">&larr; Prev</button>
+            <button class="pill-btn active" onclick="playWordCard(fcIdx%u.words.length, 0.95)">Play Word Audio</button>
+            <button class="pill-btn" onclick="fcIdx=(fcIdx+1)%u.words.length;fcBack=false;renderStage()">Next &rarr;</button>
+          </div>
+        </div>`;
+      } else if (gIdx === 1) {
+        const sub = u.words.slice(0, 6);
+        const defs = sub.map((w, idx) => ({idx, def: w.def})).sort((a, b) => a.def.localeCompare(b.def));
+        st.innerHTML = nav + `<div class="game-card" style="text-align:left;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <div style="font-size:14px;font-weight:700;color:#475569;">Tap a Core Word on the left, then tap its matching definition on the right!</div>
+            <button class="pill-btn" onclick="mSel=-1;mDone={};renderStage()">Reset Board</button>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:12px;">
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              ${sub.map((w, idx) => `<div class="tile ${mDone[idx]?'done':''}" style="${mSel===idx?'border-color:var(--col);background:#FFF;box-shadow:0 0 0 2px var(--col);':''}" onclick="pickMatchWord(${idx})">${idx+1}. ${escH(w.w)}</div>`).join('')}
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              ${defs.map(d => `<div class="tile ${mDone[d.idx]?'done':''}" onclick="pickMatchDef(${d.idx})">${escH(d.def)}</div>`).join('')}
+            </div>
+          </div>
+          <div id="mMsg" style="margin-top:12px;font-weight:700;"></div>
+        </div>`;
+      } else if (gIdx === 2) {
+        const qs = u.quiz.length ? u.quiz : [{stem: u.words[0].def, choices: ['A) '+u.words[0].w, 'B) '+u.words[1].w, 'C) '+u.words[2].w], answer: 'A'}];
+        const q = qs[qIdx % qs.length];
+        st.innerHTML = nav + `<div class="game-card" style="text-align:left;">
+          <div style="font-size:13px;font-weight:700;color:#64748B;">Unit ${u.unit} Mastery Quiz · Question ${(qIdx%qs.length)+1} of ${qs.length} · Score: ${qScore}</div>
+          <div style="font-size:18px;font-weight:700;margin:10px 0 14px;">${escH(q.stem)}</div>
+          <div class="tile-grid">${q.choices.map((c, ci) => `<div class="tile" onclick="checkQuiz('${c.trim()[0].toUpperCase()}','${q.answer.trim()[0].toUpperCase()}')">${escH(c)}</div>`).join('')}</div>
+          <div id="qMsg" style="margin-top:12px;font-weight:700;"></div>
+        </div>`;
+      } else {
+        const w = u.words[fcIdx % u.words.length];
+        st.innerHTML = nav + `<div class="game-card">
+          <div style="font-size:17px;font-weight:700;margin-bottom:10px;">Definition: "${escH(w.def)}"</div>
+          <button class="pill-btn active" onclick="playWordCard(fcIdx%u.words.length, 0.85)">Play Word (0.85x)</button>
+          <div style="margin-top:14px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+            <input id="spInput" placeholder="Type ${w.w.length}-letter word..." style="padding:9px 12px;font-size:16px;border:1.5px solid #94A3B8;border-radius:8px;"/>
+            <button class="pill-btn active" onclick="checkSpell('${escH(w.w)}')">Check</button>
+            <button class="pill-btn" onclick="fcIdx++;renderStage()">Next Word &rarr;</button>
+          </div>
+          <div id="spMsg" style="margin-top:10px;font-weight:700;"></div>
+        </div>`;
+      }
     }
-    if (window.location.hash === '#games') switchTab('games');
+    function pickMatchWord(idx) { if (mDone[idx]) return; mSel = idx; renderStage(); }
+    function pickMatchDef(idx) {
+      if (mSel < 0 || mDone[idx]) return;
+      if (mSel === idx) { mDone[idx] = true; mSel = -1; renderStage(); }
+      else { const el = document.getElementById('mMsg'); if (el) el.innerHTML = `<span style="color:#DC2626;">NOT QUITE &mdash; try matching another definition!</span>`; }
+    }
+    function checkQuiz(pick, ans) {
+      const m = document.getElementById('qMsg');
+      if (pick === ans) { qScore++; m.innerHTML = `<span style="color:#059669;">STRONG! Correct answer: ${ans}</span> <button class="pill-btn active" style="margin-left:8px;" onclick="qIdx++;renderStage()">Next ▶</button>`; }
+      else { m.innerHTML = `<span style="color:#DC2626;">NOT QUITE — look closely at the context clues and try again!</span>`; }
+    }
+    function checkSpell(ans) {
+      const v = (document.getElementById('spInput').value || '').trim().toLowerCase();
+      const m = document.getElementById('spMsg');
+      if (v === ans.toLowerCase()) { m.innerHTML = `<span style="color:#059669;">STRONG! "${escH(ans)}"</span>`; }
+      else { m.innerHTML = `<span style="color:#DC2626;">NOT QUITE — hint: starts with "${escH(ans.slice(0,2))}..."</span>`; }
+    }
+
+    function applyHash() {
+      const h = (window.location.hash || '').toLowerCase();
+      const m = h.match(/^#u([1-6])$/);
+      if (m) selectUnit(parseInt(m[1], 10) - 1);
+      else { renderTabs(); renderStage(); }
+    }
+    window.addEventListener('hashchange', applyHash);
+    applyHash();
   </script>
 </body>
 </html>
