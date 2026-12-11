@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>APPLE English Word Explorers — Book 2A (First Words) Audio &amp; Study Hub</title>
   <style>
-    :root { --col: #1E8E4E; --ink: #0F172A; --paper: #FAF8F4; }
+    :root { --col: #1E8E4E; --ink: #0F172A; --paper: #F8FAFC; }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--paper); color: var(--ink); }
     .topbar { background: #FFFFFF; border-bottom: 3px solid var(--col); padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 10px rgba(15,23,42,0.06); }
@@ -199,7 +199,7 @@
       if (gIdx === 0) {
         const w = u.words[fcIdx % u.words.length];
         st.innerHTML = nav + `<div class="game-card">
-          <div onclick="fcBack=!fcBack;renderStage()" style="cursor:pointer;padding:26px;border:2px solid var(--col);border-radius:12px;background:#FAF8F4;min-height:220px;display:flex;flex-direction:column;justify-content:center;align-items:center;">
+          <div onclick="fcBack=!fcBack;renderStage()" style="cursor:pointer;padding:26px;border:2px solid var(--col);border-radius:12px;background:#FFFFFF;min-height:220px;display:flex;flex-direction:column;justify-content:center;align-items:center;">
             ${!fcBack
               ? `<img src="${escH(w.photo)}" draggable="false" style="max-height:110px;object-fit:contain;border-radius:8px;margin-bottom:10px;"/><div style="font-size:30px;font-weight:800;">${escH(w.w)}</div><div style="color:#64748B;">/${escH(w.pron)}/ · ${escH(w.pos)} (Tap card to flip)</div>`
               : `<div style="font-size:20px;font-weight:700;">${escH(w.def)}</div><div style="font-style:italic;color:#334155;margin-top:8px;">${escH(w.ex)}</div>`}
